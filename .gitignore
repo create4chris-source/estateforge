@@ -11,3 +11,11 @@ __pycache__/
 node_modules/
 .DS_Store
 Thumbs.db
+
+__pycache__/
+work/
+out/
+audio/
+images/
+words.json
+captions.ass

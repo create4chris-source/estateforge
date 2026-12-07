@@ -1,15 +1,23 @@
-# ESTATE BIBLE: Real Estate Documentary Shorts
+# ESTATE BIBLE: Luxury Real Estate Shorts
 
 Permanent rules for every episode. An episode prompt adds only the story.
 
 ## 1. The look
 
-A raw, natural, documentary Short made from realistic images.
+A luxury documentary Short made from realistic images.
 
 - Full-screen realistic images carry every shot. **No drawings, no illustration, no cartoon, no motion graphics, no 3D diagrams.**
-- It must look like somebody stood there with a camera: natural light, real weather, worn surfaces, small imperfections.
-- Text on screen is only the word captions, and a small plain place-and-year line such as `SEATTLE, 2006`. Prices appear as plain text when they are spoken.
 - **No progress bar, timer line or bar of any kind that shows how far the video has played.**
+- There are two looks. The engine relights the photos, so one daytime image can become either.
+
+| Look | What it is | Use it for |
+|---|---|---|
+| **Golden Hour** | Sunset light, focus pulls, warm light leaks, italic serif captions, soft piano | The dream, the money, the glory |
+| **Noir** | Dusk and night, one lit window, giant gold type behind the house, dark piano | The refusal, the fall, the twist |
+
+- **The signature:** start in Golden Hour and turn to Noir on the one spoken word where the story changes.
+- A video may stay in one look when the story has no turn. Do not use the same arrangement twice in a row.
+- Giant type behind the house is one price or one short word. Use it two or three times at most.
 
 ## 2. The special part: the locked camera
 
@@ -42,11 +50,12 @@ How to get a locked pair in Gemini: generate the first image, upload it back, an
 - Generate one beat per call. Master to -16 LUFS. Get word timings with faster-whisper.
 
 ### Phase 4: Build
-Build from the images with the same kind of image engine as the dark countdown Shorts:
+Write `episode.py` in the episode folder, starting from `examples/ep01-she-said-no/episode.py`. Run `engine/estate.py` with `voice`, `prep`, `stills` and then `build`. Look at `work/stills.jpg` before you build.
 - Slow push-in or pull-out with a light handheld drift. No frame stays still for more than 2 seconds.
-- Movement that belongs in the photo: dust in light, rain, curtains, leaves, smoke, water, a flickering bulb.
+- Outline the house in `subject`, so the background moves separately and type can stand behind it.
+- Cut close-ups from each photo: a window, a hand, a door. Four photos should give eight or nine shots.
 - Locked pairs change with a hard cut on a spoken word, or a slow dissolve for passing time.
-- Natural colour. Light film grain. No neon, no glow, no glitch.
+- Light film grain. No neon and no glitch.
 - Real sound under every shot: traffic, birds, a door, footsteps, construction, wind, room tone.
 
 ### Phase 5: Check
@@ -64,7 +73,7 @@ Title (50 characters or less), description with the sources, 3 hashtags, pinned 
 
 Prompt formula:
 
-`Realistic documentary photo of [building and its age and materials], [street or land around it], [weather and time of day], [one detail the story needs], shot at eye level on a 35mm lens from across the street, natural light, muted true-to-life colours, visible wear and dirt, slight film grain, vertical 9:16, house in the middle third, not a render, not an illustration, no text, no logo, no watermark.`
+`Realistic documentary photo of [building and its age and materials], [street or land around it], [weather and time of day], [one detail the story needs], shot at eye level on a 35mm lens from across the street, natural light, true-to-life colours, vertical 9:16, house in the middle third, plain pale overcast sky with clear space above the roof, not a render, not an illustration, no text, no logo, no watermark.`
 
 ## 5. Monetization rules
 

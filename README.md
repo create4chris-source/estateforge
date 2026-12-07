@@ -1,8 +1,17 @@
 # EstateForge
 
-EstateForge is a Claude Code template for faceless real estate Shorts with a raw documentary look. It is a fork of [ShortsForge](https://github.com/create4chris-source/shortsforge).
+EstateForge is a Claude Code template for faceless luxury real estate Shorts. It is a fork of [ShortsForge](https://github.com/create4chris-source/shortsforge).
 
 Every shot is a realistic image. There is no animation and no progress bar.
+
+## The two looks
+
+| Look | What it is |
+|---|---|
+| **Golden Hour** | Sunset light, focus pulls and soft light leaks |
+| **Noir** | Night, one lit window, and giant gold type standing behind the house |
+
+The engine relights your photos, so one daytime image can become either look. The signature move starts a video in Golden Hour and turns it to Noir on one spoken word.
 
 ## The three templates
 
@@ -21,11 +30,27 @@ Each template uses a locked camera: two or more images from exactly the same spo
 3. Generate the images in Gemini, or use real photos you have the right to use. Save them in the folder that Claude names.
 4. Say "images ready". Claude builds the Short from your images.
 
-`examples/ep01-she-said-no.md` is a complete episode plan.
+`examples/ep01-she-said-no.md` is a complete episode plan, and `examples/ep01-she-said-no/episode.py` is a shorter test episode for the engine.
+
+## The engine
+
+```bash
+python engine/estate.py <episode-folder> voice
+python engine/estate.py <episode-folder> prep
+python engine/estate.py <episode-folder> stills
+python engine/estate.py <episode-folder> build
+```
+
+The episode folder holds `episode.py` and an `images` folder with `01.jpg`, `02.jpg` and so on.
 
 ## Requirements
 
-Claude Code, Voicebox, FFmpeg and Python 3.12. The `skills/` and `tools/` folders hold the music and audio helpers from ShortsForge.
+- Claude Code, Voicebox and FFmpeg
+- Python 3.12 with `numpy`, `scipy`, `numba`, `Pillow`, `soundfile` and `faster-whisper`
+- Sound effects as MP3 files in `~/video-studio/assets/sfx`, or in the folder set in `ESTATE_SFX`
+- Bodoni MT for the giant type (it comes with Microsoft Office). Without it, the engine uses Instrument Serif.
+
+The Instrument fonts in `engine/fonts` use the SIL Open Font License. `skills/` and `tools/` hold the music and audio helpers from ShortsForge.
 
 ## Monetization
 
