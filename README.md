@@ -1,52 +1,32 @@
-# ShortsForge
+# EstateForge
 
-ShortsForge is a Claude Code template for a faceless YouTube Shorts channel. The channel makes dark, cinematic countdown-facts Shorts (5 to 1) about creatures, the human body, space and similar mysteries.
+EstateForge is a Claude Code template for faceless real estate Shorts with a raw documentary look. It is a fork of [ShortsForge](https://github.com/create4chris-source/shortsforge).
 
-You fill in one short episode prompt. Claude Code then works as director, editor and sound designer. It checks the script, makes the voiceover, fits the music to the cuts, builds the motion graphics, adds captions and sound effects, and renders a 1080x1920 MP4 with a cover frame.
+Every shot is a realistic image. There is no animation and no progress bar.
 
-## How it works
+## The three templates
 
-The template has two parts:
+Each template uses a locked camera: two or more images from exactly the same spot, so the viewer sees only what changed.
 
-1. `channel/CHANNEL_BIBLE.md` holds the permanent rules: format, safe zones, the phase-by-phase workflow, voice, music, sound design, motion, captions, export settings and hard bans. It also lists the skills that Claude loads and the order it loads them in.
-2. `channel/EPISODE_TEMPLATE.md` is the prompt for one episode. It holds only the parts that change: script beats, scenes, music mood, look and caption words.
-
-Each episode prompt tells Claude to read the bible first. The permanent rules stay in one file, so episodes do not drift apart.
-
-The workflow runs in phases. Claude stops after the planning phase so you can generate the 11 scene images. Then it builds, mixes and exports the Short.
-
-## Repository layout
-
-| Path | Contents |
+| Template | Locked camera |
 |---|---|
-| `channel/CHANNEL_BIBLE.md` | Permanent production rules for every episode |
-| `channel/EPISODE_TEMPLATE.md` | Fill-in prompt for one episode |
-| `examples/` | Two filled-in episode prompts |
-| `skills/music-tempo-fit/` | A Claude Code skill that finds a song on the computer and slows it down or speeds it up to fit the video |
-| `tools/beatmap.py` | Makes beat maps (beat times as JSON) for music tracks |
-| `tools/sfxmix.py` | Voiceover mastering, SFX placement, music ducking and the final mix |
-| `tools/thumb.py` | Makes a thumbnail or Shorts cover frame from an image or a video frame |
-
-## Requirements
-
-- Claude Code
-- Voicebox running locally, with its MCP server, for the voiceover
-- FFmpeg and FFprobe on the PATH
-- Python 3.12 with `numpy`, `librosa` and `Pillow`
-- A HyperFrames starter project for the motion build
-- These Claude Code skills, which the bible loads (only `music-tempo-fit` is in this repository): `youtube-shorts-voiceover-pipeline`, `short-form-retention`, `hyperframes`, `shorts-kinetic-captions`, `shorts-sound-design`, `motionmaxxing`, `ffmpeg-shortform-video-editor`, `youtube-thumbnail`
-
-The files expect a working folder at `~/video-studio/` with `assets/`, `templates/`, `projects/` and `exports/` inside it. Change the paths in the bible if your folders are in a different place.
-
-The template was built on a CPU-only Windows laptop (no dedicated GPU), so it uses Intel Quick Sync (`h264_qsv`) for draft renders.
+| **The Holdout** | The same house over the years, while the street changes around it |
+| **The Doorway** | The same front-door view in every city, for the same money |
+| **Then and Now** | The same room in its glory, and as it is today |
 
 ## Usage
 
-1. Copy `skills/music-tempo-fit/` into `~/.claude/skills/`.
-2. Copy the files in `tools/` into `~/video-studio/tools/`.
-3. Open `channel/EPISODE_TEMPLATE.md` and fill in the block for your episode. Replace `<path-to-shortsforge>` with the folder where you cloned this repository.
-4. Paste the filled-in block into a new Claude Code session.
-5. When Claude stops after Phase 1, generate the 11 scene images and save them in the image folder that the prompt names.
-6. Tell Claude "images ready". It builds the Short and saves the MP4 in `~/video-studio/exports/`.
+1. Fill in the block in `channel/EPISODE_TEMPLATE.md` and paste it into a new Claude Code session.
+2. Claude checks the facts, writes the script and gives you numbered image prompts. Then it stops.
+3. Generate the images in Gemini, or use real photos you have the right to use. Save them in the folder that Claude names.
+4. Say "images ready". Claude builds the Short from your images.
 
-See `examples/` for two complete episode prompts.
+`examples/ep01-she-said-no.md` is a complete episode plan.
+
+## Requirements
+
+Claude Code, Voicebox, FFmpeg and Python 3.12. The `skills/` and `tools/` folders hold the music and audio helpers from ShortsForge.
+
+## Monetization
+
+The bible has rules for sources, licences and AI disclosure. They help you follow YouTube's rules, but they do not guarantee that YouTube will monetize a channel.
