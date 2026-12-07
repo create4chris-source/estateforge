@@ -22,6 +22,8 @@ def thunder():
     n = int(3.2 * SR); t = np.arange(n) / SR; x = band(n, 25, 170) * np.exp(-t * 1.1) * swell(n, 3, .4) + band(n, 100, 2400) * np.exp(-t * 7) * .45; return x / np.abs(x).max() * np.minimum(t / .02, 1)
 def car():
     n = int(1.7 * SR); t = np.arange(n) / SR; x = band(n, 70, 1500) * np.exp(-((t - .8) / .34) ** 2); return x / np.abs(x).max()
+def air():
+    n = int(1.3 * SR); t = np.arange(n) / SR; x = band(n, 250, 3200) * np.sin(np.pi * t / 1.3) ** 2; return x / np.abs(x).max()
 def tick():
     t = np.arange(int(.03 * SR)) / SR; return np.sin(2 * np.pi * 2100 * t) * np.exp(-t * 240)
 
@@ -67,7 +69,7 @@ def mix(ep, T, cues, beats, root, total, out):
         if not getattr(ep, "MUSIC_LICENCE", None): sys.exit("MUSIC_FILE needs MUSIC_LICENCE: where the commercial licence comes from")
         m = load_audio(root / ep.MUSIC_FILE)[:n]; m = np.pad(m, (0, n - len(m))) / np.abs(m).max()
     else: m = score(T, beats, total); m = np.pad(m, (0, max(0, n - len(m))))[:n]
-    x += m * getattr(ep, "MUSIC", .2) * duck; fx = np.zeros(n); made = dict(thunder=thunder, car=car, tick=tick)
+    x += m * getattr(ep, "MUSIC", .2) * duck; fx = np.zeros(n); made = dict(thunder=thunder, car=car, air=air, tick=tick)
     for s in ep.SHOTS: put(fx, s["t0"] - .05, ambience(s["bed"], s["t1"] - s["t0"] + .15), s.get("vol", .13))
     for t, name, g in cues: put(fx, t, made[name]() if name in made else load_audio(SFX / f"{name}.mp3"), g)
     x += fx * (.35 + .65 * duck); sf.write(out, np.stack([x, x], 1) * .6, SR, subtype="FLOAT")

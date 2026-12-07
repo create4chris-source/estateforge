@@ -56,14 +56,30 @@ Any niche works in either template.
 | **Big Man Houses** | Village or estate road; the gate; the mansion; one detail inside | The reported cost, in naira | The gate opens on the mansion |
 | **What Your Naira Gets You** | One home per area, same framing, real Nigerian streets | The budget, in naira | The best home comes last |
 
+## Camera and transitions
+
+The transition follows the mood of the line being spoken.
+
+| `link` | When | Noir | Golden Hour |
+|---|---|---|---|
+| `soft` (default) | Quiet, sad or calm lines | Fog or a passing shadow | Sunlight or a lens melt |
+| `fast` | The story speeds up: a big number, a shock. Once or twice in a video | One forward push | One forward push |
+| `rise` | Locked pair: something is built or appears | It grows out of the ground in dust | The same, in warm dust |
+| `time` | Locked pair: hours or years pass | Slow dissolve through the dark | Slow dissolve through warm light |
+
+- The camera always glides forward, at about 4 percent per second, with `curve="lin"`. Never alternate in and out.
+- Allow one pull-back in a video, and only for the reveal (`curve="late"`).
+- Two framings of the same photo join as one camera move. Make the second framing tighter than the first.
+- Give each shot 1.5 to 3 seconds. Let the voice breathe: 0.45 to 0.7 seconds between lines.
+- Key words lift the light. They never jolt the camera.
+
 ## Keep them watching
 
 - Frame 0 shows the 3D price or word. Never open on a plain photo.
-- Something changes at least every 1.5 seconds: a cut, a key word, a counter, a tag, lightning, headlights or a light leak. Keep the gaps uneven.
-- Cut at least two shots from every photo.
+- Something happens at least every 1.5 seconds: a transition, a key word, a counter, a tag, lightning, headlights or a light sweep on the type. Use events inside the shot, not more cuts.
 - Choose 3 to 5 `KEY` words: numbers and turning points only.
 - Use one counter and one or two `TAGS`. More looks cheap.
-- Finish on a `dive` into a window or a door, so the loop feels continuous.
+- Finish on a slow `dive` towards a window or a door.
 
 ## Never
 

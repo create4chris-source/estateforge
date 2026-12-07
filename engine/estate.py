@@ -18,29 +18,32 @@ from fontTools.ttLib import TTFont
 from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage as nd
 
-import sound, vfx
+import sound, trans, vfx
 from light import light_window, relight, run, sky_mask, up
 from templates import BODONI, TEMPLATES
 from vfx import H, NOSWAY, R2, W, film, xx, yy
 from voice import Words, prep, voice
 
 FPS = 30
-EASE = dict(ease=lambda u: .5 - .5 * math.cos(math.pi * u), out=lambda u: 1 - (1 - u) ** 4, snap=lambda u: 1 - 2 ** (-9 * u) * (1 - u), lin=lambda u: u, dive=lambda u: .25 * u + .75 * u ** 5)
+EASE = dict(ease=lambda u: .5 - .5 * math.cos(math.pi * u), out=lambda u: 1 - (1 - u) ** 4, snap=lambda u: 1 - 2 ** (-9 * u) * (1 - u), lin=lambda u: u, late=lambda u: (lambda v: v * v * (3 - 2 * v))(one((u - .30) / .62)), dive=lambda u: .35 * u + .65 * u ** 3)
 one = lambda x: min(max(x, 0.), 1.)
 
 
 class Film:
     def __init__(self, ep, root, look):
         self.ep, self.root, self.look, self.T = ep, root, look, TEMPLATES[look]; self.w = Words(root); at = self.w.at; self.total = self.w.w[-1]["end"] + ep.TAIL
-        S = ep.SHOTS; st = [0.] + [at(s["at"]) - .06 for s in S[1:]]; k = 0; self.cuts = []
+        S = ep.SHOTS; st = [0.] + [at(s["at"]) for s in S[1:]]; k = 0; self.links = []
         for i, s in enumerate(S):
-            s["t0"], s["t1"] = st[i], st[i + 1] if i + 1 < len(S) else self.total; kind = ep.IMAGES[s["image"]]["kind"]; s["bed"] = s.get("sound") or self.T["bed"][kind]
-            if s["t1"] - s["t0"] < .2: sys.exit(f"shot {i + 1} lasts only {s['t1'] - s['t0']:.2f} s")
-            if i:
-                c = s.get("cut") or self.T["cuts"][k % 3]; k += not s.get("cut"); self.cuts.append((st[i], c))
+            s["n"], s["t0"], s["t1"] = i, st[i], st[i + 1] if i + 1 < len(S) else self.total; s["bed"] = s.get("sound") or self.T["bed"][ep.IMAGES[s["image"]]["kind"]]; s["a"], s["b"] = s["t0"], s["t1"]
+            if s["t1"] - s["t0"] < .5: sys.exit(f"shot {i + 1} lasts only {s['t1'] - s['t0']:.2f} s")
+        for s0, s in zip(S, S[1:]):                                       # neighbouring shots overlap, and both keep moving
+            mood = s.get("link", "soft"); kind = mood if mood in ("rise", "time") else self.T[mood] if mood == "fast" else self.T["soft"][k % len(self.T["soft"])]; k += mood == "soft"
+            typed = lambda n: {i for i, x in enumerate(ep.TYPE) if n in x["shots"]}
+            if s0["image"] == s["image"] and mood in ("soft", "fast") and typed(s0["n"]) == typed(s["n"]): kind = "glide"; s.setdefault("len", dict(soft=1.6, fast=1.5)[mood])
+            d = min(s.get("len", self.T["len"][mood]), 1.1 * (s0["t1"] - s0["t0"]), 1.1 * (s["t1"] - s["t0"])); a, b = s["t0"] - d * .45, s["t0"] + d * .55; s0["b"], s["a"] = b, a; self.links.append((a, b, kind, s0, s))
         self.keys = [at(k) for k in ep.KEY]; self.build_layers()
-        self.types = [dict(x, t0=at(x["at"]), t1=at(x["to"]), spr=vfx.letters(x["text"], BODONI, 420, self.T["metal"])) for x in ep.TYPE]
-        self.bolts = [t for t, c in self.cuts if c == "flash"] + [x["t0"] for x in self.types if self.look == "noir" and x["t0"] > 0]
+        self.types = [dict(x, t0=at(x["at"]), spr=vfx.letters(x["text"], BODONI, 420, self.T["metal"])) for x in ep.TYPE]
+        self.bolts = [at(b) for b in getattr(ep, "BOLTS", [])] if self.look == "noir" else []
         self.f, self.g, self.m, self.b = (np.empty((H, W, 3), np.float32) for _ in range(4))
 
     # ---- photo layers: relit photo, background plate, sky, subject, sunbeams
@@ -64,19 +67,25 @@ class Film:
 
     # ---- camera
     def cam(self, s, t):
-        ih, iw = self.L[s["image"]]["img"].shape[:2]; u = EASE[s.get("curve", "ease")](one((t - s["t0"]) / (s["t1"] - s["t0"]))); z0, z1 = s["z"]; z = z0 ** (1 - u) * z1 ** u; k = u if z0 == z1 else (1 / z - 1 / z0) / (1 / z1 - 1 / z0); c1 = s.get("c1", s["c0"])
-        z *= 1 + sum(.055 * math.exp(-(t - a) * 5) * one((t - a) / .05) for a in self.keys if t >= a); sc = max(W / iw, H / ih) * max(z, 1.); hw, hh = W / 2 / sc, H / 2 / sc
+        for a, b, kind, s0, s1 in self.links:                             # two framings of one photo: the camera travels between them
+            if kind == "glide" and a <= t <= b: e = (t - a) / (b - a); e = e * e * e * (e * (6 * e - 15) + 10); (c0, x0, y0, u), (c1, x1, y1, _) = self.move(s0, t), self.move(s1, t); c = c0 ** (1 - e) * c1 ** e; k = e if abs(c1 - c0) < 1e-3 else (1 / c - 1 / c0) / (1 / c1 - 1 / c0); return c, x0 + (x1 - x0) * k, y0 + (y1 - y0) * k, u
+        return self.move(s, t)
+    def move(self, s, t):
+        ih, iw = self.L[s["image"]]["img"].shape[:2]; u = EASE[s.get("curve", "ease")](one((t - s["a"]) / (s["b"] - s["a"]))); z0, z1 = s["z"]; z = z0 ** (1 - u) * z1 ** u; k = u if z0 == z1 else (1 / z - 1 / z0) / (1 / z1 - 1 / z0); c1 = s.get("c1", s["c0"])
+        for a, b, kind, s0, s1 in self.links:                             # a fast link is one forward move through both photos
+            if kind == "push" and a <= t <= b: p = (t - a) / (b - a); z *= 1 + .42 * p ** 3 if s is s0 else 1 - .10 * (1 - p) ** 3 if s is s1 else 1
+        sc = max(W / iw, H / ih) * max(z, 1.); hw, hh = W / 2 / sc, H / 2 / sc
         dx, dy = 5 * math.sin(1.32 * t) + 2 * math.sin(3.33 * t + 1.3), 4 * math.sin(1.07 * t + .7) + 2 * math.sin(2.95 * t)
         for x in self.types:
             a = t - x["t0"] - .16
-            if self.look == "noir" and 0 <= a < .4 and x["t0"] > 0: q = 15 * math.exp(-a * 11); dx += q * math.sin(a * 95); dy += q * math.cos(a * 80)
+            if self.look == "noir" and 0 <= a < .4 and x["t0"] > 0: q = 5 * math.exp(-a * 10); dx += q * math.sin(a * 95); dy += q * math.cos(a * 80)
         cx, cy = (s["c0"][i] + (c1[i] - s["c0"][i]) * k for i in (0, 1)); return sc, min(max(cx * iw - dx / sc, hw), iw - hw), min(max(cy * ih - dy / sc, hh), ih - hh), u
     def shot(self, t): return max((s for s in self.ep.SHOTS if t >= s["t0"] - 1e-6), key=lambda s: s["t0"], default=self.ep.SHOTS[0])
 
     # ---- one frame
     def photo(self, s, t):
         T, L, f, g, m = self.T, self.L[s["image"]], self.f, self.g, self.m; sc, x, y, u = self.cam(s, t); ih, iw = L["img"].shape[:2]; px = lambda p: ((p[0] - x) * sc + W / 2, (p[1] - y) * sc + H / 2); out = L["kind"] != "interior"; fx = {**T["outside" if out else "inside"], **s.get("fx", {})}
-        film(L["img"], sc, x, y, f, L["sway"], t); hide = None; bolt = sum(math.exp(-(t - b) * 9) * (.55 + .45 * math.cos((t - b) * 55)) for b in self.bolts if 0 <= t - b < .7)
+        film(L["img"], sc, x, y, f, L["sway"], t); hide = None; bolt = sum(.42 * one((t - b) / .16) * math.exp(-(t - b) * 3.2) + .16 * math.exp(-((t - b - .42) / .12) ** 2) for b in self.bolts if 0 <= t - b < 1.6)      # a slow glow, never a strobe
         if "mask" in L:
             film(L["mask"], sc, x, y, m, NOSWAY, 0.); hide = m.copy(); d = s.get("depth", .03)
             if d:                                                         # the background moves on its own, so the shot has depth
@@ -103,12 +112,10 @@ class Film:
         if fx.get("flare") and "sun" in L:
             sx, sy = px((L["sun"][0] * iw, L["sun"][1] * ih)); a = fx["flare"] * (.8 + .2 * math.sin(t * 1.9)) * one(1.4 - abs(sx - W / 2) / W); f += (np.exp(-((yy - sy) / 7) ** 2 - ((xx - sx) / 620) ** 2) * 70 * a + np.exp(-((yy - sy) ** 2 + (xx - sx) ** 2) / 210 ** 2) * 60 * a)[..., None] * np.array([1, .70, .36], np.float32)
             for k, r in ((.55, 46), (1.25, 84), (1.6, 30)): gx, gy = sx + (W / 2 - sx) * k * 1.3, sy + (H / 2 - sy) * k; d = np.sqrt((xx - gx) ** 2 + (yy - gy) ** 2); f += (np.clip((r - d) / 6, 0, 1) * 11 * a)[..., None] * np.array([1, .8, .45], np.float32)
-        b = s.get("focus", 0) * max(0, 1 - (t - s["t0"]) / .30)
-        if b > .3: f[:] = up(nd.uniform_filter(f[::4, ::4], (int(b) | 1, int(b) | 1, 1)), H, W)
-
+        
     def type3d(self, q, s, t, L, hide, px, sc):
         """3D letters standing behind the house. They belong to the photo, so they move with the camera."""
-        if not q["t0"] <= t < q["t1"] or s["image"] not in q["on"] or hide is None: return
+        if t < q["t0"] or s["n"] not in q["shots"] or hide is None: return
         x0, y0, size = q["on"][s["image"]]; k = sc * size / 420; cx, cy = px((x0, y0)); sweep = -300 + ((t - q["t0"]) % 2.6) * 1400
         for i, (spr, dx, dy) in enumerate(q["spr"]):
             a = one((t - q["t0"] - i * .06) / (.20 if self.T["enter"] == "slam" else .75)); e = 1 - (1 - a) ** 4
@@ -120,15 +127,11 @@ class Film:
             road = np.zeros((H, W, 1), np.float32); road[:] = 1 - np.clip((yy - gy) / 60, 0, 1)[..., None]; vfx.sprite(self.f, spr, X + 4 * math.sin(t * 5), gy + (gy - Y) * .34, k * z, -k * z * .42, road, al * self.T["reflect"], -9e3, 1.)
 
     def frame(self, t):
-        f = self.f; self.photo(self.shot(t), t)
-        for c, kind in self.cuts:
-            d = t - c; a = math.exp(-(d / .085) ** 2) if d < 0 else math.exp(-(d / .12) ** 2)
-            if a < .03 or kind in ("hard", "flash"): continue
-            if kind == "whip": n = int(330 * a) | 1; i = np.abs(np.arange(W) + int(420 * (a if d < 0 else -a))); i = np.where(i >= W, 2 * W - 2 - i, i); f[:] = nd.uniform_filter1d(f[:, i], n, axis=1, mode="mirror")
-            elif kind == "zoom": vfx.zoomblur(f, self.g, .30 * a, 34); f[:] = self.g
-            elif kind == "leak": q = math.exp(-(d / .24) ** 2); f += (np.exp(-((xx - W * (.5 + d * 2.2) - yy * .18) / 380) ** 2) * q * 1.3)[..., None] * np.array([235, 128, 46], np.float32)
-        hit = sum(math.exp(-(t - k) * 13) for k in self.keys if 0 <= t - k < .35)
-        if hit > .05: n = int(9 * hit); f[..., 0] = np.roll(f[..., 0], n, 1); f[..., 2] = np.roll(f[..., 2], -n, 1)       # lens splits colour on key words
+        link = next((x for x in self.links if x[0] <= t < x[1]), None)
+        if link and link[2] != "glide":
+            a, b, kind, s0, s1 = link; self.photo(s0, t); A = self.f.copy(); self.photo(s1, t); sc, x, y, _ = self.cam(s1, t); self.f[:] = trans.blend(kind, A, self.f, (t - a) / (b - a), t, self.T, (self.L[s1["image"]]["ground"] * .86 - y) * sc + H / 2, self.b)
+        else: self.photo(self.shot(t), t)
+        f = self.f; hit = sum(math.exp(-(t - k) * 4) * one((t - k) / .08) for k in self.keys if 0 <= t - k < .9); f *= 1 + .10 * hit       # key words lift the light, not the camera
         f *= np.clip(1 - self.T["vignette"] * R2, .16, 1); return np.clip(f, 0, 255).astype(np.uint8).tobytes()
 
     # ---- text: every word moves; key words are bigger and in metal
@@ -146,7 +149,7 @@ class Film:
             size = c["size"]; ws = [self.width(c, x, size) for x in tx]; gap = size * .30; tot = sum(ws) + gap * (len(ws) - 1); k = min(1, 860 / tot); x = 540 - tot * k / 2
             for w, s, a in zip(g, tx, ws):
                 X, Y = x + a * k / 2, 1370; x += (a + gap) * k; fs = size * k
-                mv = f"\\pos({X:.0f},{Y})\\fscx{170 if big else 118}\\fscy{170 if big else 118}\\blur9\\t(0,130,\\fscx100\\fscy100\\blur0.5)\\fad(40,0)" if T["cap"]["move"] == "slam" else f"\\move({X:.0f},{Y + (70 if big else 38)},{X:.0f},{Y},0,{260 if big else 190})\\blur7\\t(0,200,\\blur0.5)\\fad(110,0)"
+                mv = f"\\pos({X:.0f},{Y})\\fscx{124 if big else 108}\\fscy{124 if big else 108}\\blur7\\t(0,200,0.5,\\fscx100\\fscy100\\blur0.5)\\fad(70,90)" if T["cap"]["move"] == "slam" else f"\\move({X:.0f},{Y + (70 if big else 38)},{X:.0f},{Y},0,{420 if big else 300})\\blur7\\t(0,300,\\blur0.5)\\fad(200,120)"
                 add(5, w["start"] - .03, stop, "Key" if big else "Cap", f"{{{mv}\\fs{fs:.0f}}}{s}")
         for x in self.ep.TEXT:
             a, b = at(x["at"]), at(x["to"]); p = f"\\an5\\pos(540,{x['y']})"
@@ -160,10 +163,10 @@ class Film:
             for j in range(int((b - a) * FPS)):
                 t = a + j / FPS; s = self.shot(t)
                 if s["image"] != x["image"]: continue
-                sc, cx, cy, _ = self.cam(s, t); X, Y = (x["point"][0] - cx) * sc + W / 2, (x["point"][1] - cy) * sc + H / 2; u = 1 - (1 - one(j / 9)) ** 3; v = 1 - (1 - one((j - 5) / 9)) ** 3; dx, dy = x["move"]; ex, ey = X + dx * u, Y + dy * u; side = 1 if dx > 0 else -1
+                sc, cx, cy, _ = self.cam(s, t); X, Y = (x["point"][0] - cx) * sc + W / 2, (x["point"][1] - cy) * sc + H / 2; u = 1 - (1 - one(j / 9)) ** 3; v = 1 - (1 - one((j - 5) / 9)) ** 3; dx, dy = x["move"]; ex, ey = X + dx * u, Y + dy * u; side = 1 if dx > 0 else -1; fade = one((b - t) / .35)
                 if not (40 < X < W - 40 and 150 < Y < 1500): continue
-                add(6, t, t + 1 / FPS, "Line", f"{{\\an7\\pos(0,0)\\p1}}m {X - 7:.0f} {Y:.0f} l {X:.0f} {Y - 7:.0f} {X + 7:.0f} {Y:.0f} {X:.0f} {Y + 7:.0f} m {X - 1.5:.0f} {Y:.0f} l {ex - 1.5:.0f} {ey:.0f} {ex + 1.5:.0f} {ey:.0f} {X + 1.5:.0f} {Y:.0f}")
-                if v > 0: add(7, t, t + 1 / FPS, "Tag", f"{{\\an{4 if side > 0 else 6}\\pos({ex + side * 14 + side * 26 * (1 - v):.0f},{ey:.0f})\\alpha&H{int(255 * (1 - v)):02X}&}}{x['text']}")
+                add(6, t, t + 1 / FPS, "Line", f"{{\\an7\\pos(0,0)\\alpha&H{int(255 * (1 - fade)):02X}&\\p1}}m {X - 7:.0f} {Y:.0f} l {X:.0f} {Y - 7:.0f} {X + 7:.0f} {Y:.0f} {X:.0f} {Y + 7:.0f} m {X - 1.5:.0f} {Y:.0f} l {ex - 1.5:.0f} {ey:.0f} {ex + 1.5:.0f} {ey:.0f} {X + 1.5:.0f} {Y:.0f}")
+                if v > 0: add(7, t, t + 1 / FPS, "Tag", f"{{\\an{4 if side > 0 else 6}\\pos({ex + side * 14 + side * 26 * (1 - v):.0f},{ey:.0f})\\alpha&H{int(255 * (1 - v * fade)):02X}&}}{x['text']}")
         c, k = T["cap"], T["key"]; dark = "&H00081018,&H48000000"
         (self.root / "captions.ass").write_text("[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 2\nScaledBorderAndShadow: yes\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, Italic, Spacing, BorderStyle, Outline, Shadow, Alignment\n" + "\n".join(
             [f"Style: {n},{q['fam']},{q['size']},&H00{q['col'][2:-1]},{dark},{q['b']},{q['i']},0,1,4,4,5" for n, q in (("Cap", c), ("Key", k))] + [f"Style: Count,{k['fam']},168,&H00{k['col'][2:-1]},{dark},{k['b']},0,0,1,4,5,5", f"Style: Place,Instrument Sans,36,&H00F2FAFF,{dark},-1,0,14,1,3,2,5",
@@ -171,7 +174,8 @@ class Film:
 
     def cues(self):
         C = []; at = self.w.at; N = self.look == "noir"
-        for t, c in self.cuts: C += {"whip": [(t - .12, "whoosh-short", .08)], "zoom": [(t - .22, "whoosh-cinematic", .06)], "flash": [(t, "thunder", .16)], "leak": [(t - .1, "whoosh", .035)], "hard": [(t, "impact-bass-1", .06)]}[c]
+        for a, b, kind, *_ in self.links: C += {"push": [(a - .05, "whoosh-cinematic", .07)], "rise": [(a, "thunder", .12), (a, "riser", .03)]}.get(kind, [(a, "air", .05)] if kind != "glide" else [(a, "whoosh", .03)])
+        C += [(b, "thunder", .13) for b in self.bolts]
         for x in self.types: C.append((max(x["t0"] + (.14 if N else 0), 0), "impact-bass-2" if N else "impact-bass-1", .10 if N else .06))
         for s in self.ep.SHOTS:
             if s.get("fx", {}).get("headlights") is not None: C.append((at(s["fx"]["headlights"]) - .25, "car", .13))
@@ -186,9 +190,9 @@ def main(folder, mode, look=None):
     if mode in ("voice", "prep"): return dict(voice=voice, prep=prep)[mode](ep, root)
     [(root / d).mkdir(exist_ok=True) for d in ("work", "out")]; shutil.copytree(HERE / "fonts", root / "work/fonts", dirs_exist_ok=True); F = Film(ep, root, look); F.captions(); raw = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-"]; sub = "subtitles=captions.ass:fontsdir=work/fonts"
     if mode == "stills":
-        ts = [0.] + [s["t0"] + (s["t1"] - s["t0"]) * .6 for s in ep.SHOTS] + [t + .03 for t, _ in F.cuts[:4]]; ts = sorted(ts)
+        ts = sorted([0.] + [a + (b - a) * k for a, b, *_ in F.links for k in (-.3, .3, .5, .7)] + [F.total - .1])
         for i, t in enumerate(ts): run(*raw, "-vf", f"setpts=PTS+{t}/TB,{sub},scale=432:-1", "-frames:v", 1, f"work/s{i:02d}.png", input=F.frame(t), cwd=root)
-        run("ffmpeg", "-y", "-v", "error", "-i", "work/s%02d.png", "-vf", f"tile={(len(ts) + 1) // 2}x2", "-frames:v", 1, "-q:v", 3, f"work/{look}.jpg", cwd=root); [p.unlink() for p in (root / "work").glob("s[0-9][0-9].png")]
+        run("ffmpeg", "-y", "-v", "error", "-i", "work/s%02d.png", "-vf", f"tile={(len(ts) + 2) // 3}x3", "-frames:v", 1, "-q:v", 3, f"work/{look}.jpg", cwd=root); [p.unlink() for p in (root / "work").glob("s[0-9][0-9].png")]
         return print(f"{len(ep.SHOTS)} shots, {F.total:.1f} s:", " ".join(f"{s['t0']:.2f}" for s in ep.SHOTS))
     sound.mix(ep, F.T, F.cues(), [F.w.at(b) for b in ep.BEATS], root, F.total, root / f"audio/{look}.wav"); N = int(F.total * FPS)
     p = subprocess.Popen(raw + ["-i", f"audio/{look}.wav", "-vf", "noise=alls=4:allf=t," + sub, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-maxrate", "18M", "-bufsize", "36M", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",

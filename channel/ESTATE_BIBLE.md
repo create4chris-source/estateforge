@@ -11,6 +11,7 @@ A premium Short made from realistic images, with effects, light and type that li
 - There are two templates, Noir and Golden Hour. **They are separate. One video uses one template from start to finish.**
 - Both templates work for all five niches. `skills/estateforge/SKILL.md` has the recipe for each niche.
 - Something changes on screen at least every 1.5 seconds.
+- **Transitions follow the mood.** Soft lines get soft transitions, and fast ones are only for moments when the story speeds up. The camera glides in one direction and never pumps in and out.
 - 3D type behind the house is one price or one short word. Use it two or three times at most.
 
 ## 2. The special part: the locked camera
@@ -45,10 +46,10 @@ How to get a locked pair in Gemini: generate the first image, upload it back, an
 
 ### Phase 4: Build
 Write `episode.py` in the episode folder, starting from `examples/ep01-she-said-no/episode.py`. Run `engine/estate.py` with `voice`, `prep`, `stills noir` (or `golden`) and then `build noir` (or `golden`). Look at the stills before you build.
-- Slow push-in or pull-out with a light handheld drift. No frame stays still for more than 2 seconds.
+- Slow push-in with a light handheld drift. No frame stays still for more than 2 seconds.
 - Outline the house in `subject`, so the background moves separately and type can stand behind it.
-- Cut close-ups from each photo: a window, a hand, a door. Four photos should give eight or nine shots.
-- Locked pairs change with a hard cut on a spoken word, or a slow dissolve for passing time.
+- Move from a wide view to a detail inside the same photo as one camera move.
+- Locked pairs use `rise` when something is built, and `time` when time passes.
 - Light film grain. No neon.
 - Real sound under every shot: traffic, birds, a door, footsteps, construction, wind, room tone.
 
