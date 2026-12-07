@@ -2,22 +2,26 @@
 
 EstateForge is a Claude Code template for faceless luxury real estate Shorts. It is a fork of [ShortsForge](https://github.com/create4chris-source/shortsforge).
 
-Every shot is a realistic image. There is no animation and no progress bar.
+Every shot is a realistic image. There are no cartoons and no progress bar.
 
-## The two looks
+## The two templates
 
-| Look | What it is |
+| Template | What happens on screen |
 |---|---|
-| **Golden Hour** | Sunset light, focus pulls and soft light leaks |
-| **Noir** | Night, one lit window, and giant gold type standing behind the house |
+| **Noir** | Night, rain, rolling fog, lightning, passing headlights, a lit window, and gold 3D type that slams in behind the house and reflects in the wet road |
+| **Golden Hour** | Sunset, sunbeams, drifting pollen, lens flare, light leaks, and pearl 3D type that rises from behind the roof |
 
-The engine relights your photos, so one daytime image can become either look. The signature move starts a video in Golden Hour and turns it to Noir on one spoken word.
+The templates are separate, and one video uses one of them. Every effect is added to your own realistic images. One episode file renders in either template.
 
-## The three templates
+## The five niches
 
-Each template uses a locked camera: two or more images from exactly the same spot, so the viewer sees only what changed.
+They Refused to Sell; Same Money, Different City; The Mansion Nobody Wants; Big Man Houses; What Your Naira Gets You. Both templates work for all five.
 
-| Template | Locked camera |
+## The three story shapes
+
+Each shape uses a locked camera: two or more images from exactly the same spot, so the viewer sees only what changed.
+
+| Shape | Locked camera |
 |---|---|
 | **The Holdout** | The same house over the years, while the street changes around it |
 | **The Doorway** | The same front-door view in every city, for the same money |
@@ -25,20 +29,19 @@ Each template uses a locked camera: two or more images from exactly the same spo
 
 ## Usage
 
-1. Fill in the block in `channel/EPISODE_TEMPLATE.md` and paste it into a new Claude Code session.
-2. Claude checks the facts, writes the script and gives you numbered image prompts. Then it stops.
-3. Generate the images in Gemini, or use real photos you have the right to use. Save them in the folder that Claude names.
-4. Say "images ready". Claude builds the Short from your images.
-
-`examples/ep01-she-said-no.md` is a complete episode plan, and `examples/ep01-she-said-no/episode.py` is a shorter test episode for the engine.
+1. Copy `skills/estateforge` into `~/.claude/skills/`.
+2. Give Claude one line: the template, the niche and the topic. For example: `Noir, They Refused to Sell, the Boston skinny house`.
+3. Claude checks the facts, writes the script and gives you the image prompts.
+4. Generate the images in Gemini, save them in the folder Claude names, and say "images ready".
+5. Claude builds the video.
 
 ## The engine
 
 ```bash
 python engine/estate.py <episode-folder> voice
 python engine/estate.py <episode-folder> prep
-python engine/estate.py <episode-folder> stills
-python engine/estate.py <episode-folder> build
+python engine/estate.py <episode-folder> stills noir
+python engine/estate.py <episode-folder> build noir
 ```
 
 The episode folder holds `episode.py` and an `images` folder with `01.jpg`, `02.jpg` and so on.
@@ -46,7 +49,7 @@ The episode folder holds `episode.py` and an `images` folder with `01.jpg`, `02.
 ## Requirements
 
 - Claude Code, Voicebox and FFmpeg
-- Python 3.12 with `numpy`, `scipy`, `numba`, `Pillow`, `soundfile` and `faster-whisper`
+- Python 3.12 with `numpy`, `scipy`, `numba`, `Pillow`, `soundfile`, `fonttools` and `faster-whisper`
 - Sound effects as MP3 files in `~/video-studio/assets/sfx`, or in the folder set in `ESTATE_SFX`
 - Bodoni MT for the giant type (it comes with Microsoft Office). Without it, the engine uses Instrument Serif.
 

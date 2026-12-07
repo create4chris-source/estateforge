@@ -4,20 +4,14 @@ Permanent rules for every episode. An episode prompt adds only the story.
 
 ## 1. The look
 
-A luxury documentary Short made from realistic images.
+A premium Short made from realistic images, with effects, light and type that live inside the photo.
 
-- Full-screen realistic images carry every shot. **No drawings, no illustration, no cartoon, no motion graphics, no 3D diagrams.**
+- Realistic images carry every shot. **No drawings, no illustration, no cartoon and no flat graphics in place of a photo.**
 - **No progress bar, timer line or bar of any kind that shows how far the video has played.**
-- There are two looks. The engine relights the photos, so one daytime image can become either.
-
-| Look | What it is | Use it for |
-|---|---|---|
-| **Golden Hour** | Sunset light, focus pulls, warm light leaks, italic serif captions, soft piano | The dream, the money, the glory |
-| **Noir** | Dusk and night, one lit window, giant gold type behind the house, dark piano | The refusal, the fall, the twist |
-
-- **The signature:** start in Golden Hour and turn to Noir on the one spoken word where the story changes.
-- A video may stay in one look when the story has no turn. Do not use the same arrangement twice in a row.
-- Giant type behind the house is one price or one short word. Use it two or three times at most.
+- There are two templates, Noir and Golden Hour. **They are separate. One video uses one template from start to finish.**
+- Both templates work for all five niches. `skills/estateforge/SKILL.md` has the recipe for each niche.
+- Something changes on screen at least every 1.5 seconds.
+- 3D type behind the house is one price or one short word. Use it two or three times at most.
 
 ## 2. The special part: the locked camera
 
@@ -50,12 +44,12 @@ How to get a locked pair in Gemini: generate the first image, upload it back, an
 - Generate one beat per call. Master to -16 LUFS. Get word timings with faster-whisper.
 
 ### Phase 4: Build
-Write `episode.py` in the episode folder, starting from `examples/ep01-she-said-no/episode.py`. Run `engine/estate.py` with `voice`, `prep`, `stills` and then `build`. Look at `work/stills.jpg` before you build.
+Write `episode.py` in the episode folder, starting from `examples/ep01-she-said-no/episode.py`. Run `engine/estate.py` with `voice`, `prep`, `stills noir` (or `golden`) and then `build noir` (or `golden`). Look at the stills before you build.
 - Slow push-in or pull-out with a light handheld drift. No frame stays still for more than 2 seconds.
 - Outline the house in `subject`, so the background moves separately and type can stand behind it.
 - Cut close-ups from each photo: a window, a hand, a door. Four photos should give eight or nine shots.
 - Locked pairs change with a hard cut on a spoken word, or a slow dissolve for passing time.
-- Light film grain. No neon and no glitch.
+- Light film grain. No neon.
 - Real sound under every shot: traffic, birds, a door, footsteps, construction, wind, room tone.
 
 ### Phase 5: Check

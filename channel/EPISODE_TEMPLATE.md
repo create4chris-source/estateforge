@@ -1,17 +1,17 @@
-# Episode prompt template
+# Episode prompt
 
-Fill in the block and paste it into a new Claude Code session.
+With the `estateforge` skill installed, one line is enough:
 
 ```text
-Read <path-to-estateforge>\channel\ESTATE_BIBLE.md first and follow it exactly.
-Do Phase 1, then STOP and wait for my images.
+Noir, They Refused to Sell, the Boston skinny house
+```
 
-EPISODE: <slug>
-TOPIC: <the house, owner or budget>
-AUDIENCE: <global | Nigeria>
-TEMPLATE: <The Holdout | The Doorway | Then and Now>
-IMAGES: <Gemini recreations | real photos I have the right to use | both>
-NARRATOR: <Voicebox profile>
-LAST EPISODE USED: <template, hook, ending>
-IMAGE FOLDER: %USERPROFILE%\Downloads\real estate\<slug>\
+```text
+Golden Hour, What Your Naira Gets You, 50 million naira in Lekki, Ibadan and Enugu
+```
+
+To get ideas instead, leave out the topic:
+
+```text
+Golden Hour, Big Man Houses, give me ideas
 ```
