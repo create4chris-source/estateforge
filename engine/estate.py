@@ -19,7 +19,7 @@ from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage as nd
 
 import sound, trans, vfx
-from light import light_window, relight, run, sky_mask, up
+from light import light_up, light_window, relight, run, sky_mask, up
 from templates import BODONI, TEMPLATES
 from vfx import H, NOSWAY, R2, W, film, xx, yy
 from voice import Words, prep, voice
@@ -37,12 +37,12 @@ class Film:
             s["n"], s["t0"], s["t1"] = i, st[i], st[i + 1] if i + 1 < len(S) else self.total; s["bed"] = s.get("sound") or self.T["bed"][ep.IMAGES[s["image"]]["kind"]]; s["a"], s["b"] = s["t0"], s["t1"]
             if s["t1"] - s["t0"] < .5: sys.exit(f"shot {i + 1} lasts only {s['t1'] - s['t0']:.2f} s")
         for s0, s in zip(S, S[1:]):                                       # neighbouring shots overlap, and both keep moving
-            mood = s.get("link", "soft"); kind = mood if mood in ("rise", "time") else self.T[mood] if mood == "fast" else self.T["soft"][k % len(self.T["soft"])]; k += mood == "soft"
+            mood = s.get("link", "soft"); kind = mood if mood in ("rise", "time", "gate") else self.T[mood] if mood == "fast" else self.T["soft"][k % len(self.T["soft"])]; k += mood == "soft"
             typed = lambda n: {i for i, x in enumerate(ep.TYPE) if n in x["shots"]}
             if s0["image"] == s["image"] and mood in ("soft", "fast") and typed(s0["n"]) == typed(s["n"]): kind = "glide"; s.setdefault("len", dict(soft=1.6, fast=1.5)[mood])
             d = min(s.get("len", self.T["len"][mood]), 1.1 * (s0["t1"] - s0["t0"]), 1.1 * (s["t1"] - s["t0"])); a, b = s["t0"] - d * .45, s["t0"] + d * .55; s0["b"], s["a"] = b, a; self.links.append((a, b, kind, s0, s))
         self.keys = [at(k) for k in ep.KEY]; self.build_layers()
-        self.types = [dict(x, t0=at(x["at"]), spr=vfx.letters(x["text"], BODONI, 420, self.T["metal"])) for x in ep.TYPE]
+        self.types = [dict(x, t0=at(x["at"]), t1=at(x["to"]) if "to" in x else 1e9, spr=vfx.letters(x["text"], BODONI, 420, self.T["metal"])) for x in ep.TYPE]
         self.bolts = [at(b) for b in getattr(ep, "BOLTS", [])] if self.look == "noir" else []
         self.f, self.g, self.m, self.b = (np.empty((H, W, 3), np.float32) for _ in range(4))
 
@@ -55,8 +55,9 @@ class Film:
             raw[n] = np.asarray(Image.open(p).convert("RGB"), np.float32); h, w = raw[n].shape[:2]
             if h <= w or w < 1080: sys.exit(f"{p.name} must be portrait and at least 1080 px wide (it is {w}x{h})")
         for n, im in self.ep.IMAGES.items():
-            h, w = raw[n].shape[:2]; sky = sky_mask(raw[n], im["sky"]) if im.get("sky") else None; img = relight(raw[n], sky, T[im["kind"]], im.get("horizon", .46)); q = im.get("window")
+            h, w = raw[n].shape[:2]; sky = sky_mask(raw[n], im["sky"], im.get("keep")) if im.get("sky") else None; img = relight(255 * (raw[n] / 255) ** im.get("lift", 1), sky, T[im["kind"]], im.get("horizon", .46)); q = im.get("window")
             if q and T["lit"]: img = light_window(img, raw[q["from"]], q["box"], q["at"], q.get("scale", 1), T["window_glow"])
+            if im.get("lights") and T["lit"]: img = light_up(img, raw[n], **im["lights"])
             L = self.L[n] = dict(img=np.ascontiguousarray(img, np.float32), kind=im["kind"], sway=np.array(im.get("sway", NOSWAY), np.float32).reshape(-1, 5), ground=im.get("road", .74) * h, lamp=q["at"] if q else im.get("lamp"))
             if sky is not None: L["sky"] = np.repeat(sky, 3, 2).astype(np.float32); L["sun"] = im.get("sun", (.06, .40)); L["rays"] = vfx.rays(sky, L["sun"])
             if im.get("subject"):
@@ -68,7 +69,7 @@ class Film:
     # ---- camera
     def cam(self, s, t):
         for a, b, kind, s0, s1 in self.links:                             # two framings of one photo: the camera travels between them
-            if kind == "glide" and a <= t <= b: e = (t - a) / (b - a); e = e * e * e * (e * (6 * e - 15) + 10); (c0, x0, y0, u), (c1, x1, y1, _) = self.move(s0, t), self.move(s1, t); c = c0 ** (1 - e) * c1 ** e; k = e if abs(c1 - c0) < 1e-3 else (1 / c - 1 / c0) / (1 / c1 - 1 / c0); return c, x0 + (x1 - x0) * k, y0 + (y1 - y0) * k, u
+            if kind in ("glide", "gate") and a <= t <= b: e = (t - a) / (b - a); e = e * e * e * (e * (6 * e - 15) + 10); (c0, x0, y0, u), (c1, x1, y1, _) = self.move(s0, t), self.move(s1, t); c = c0 ** (1 - e) * c1 ** e; k = e if abs(c1 - c0) < 1e-3 else (1 / c - 1 / c0) / (1 / c1 - 1 / c0); return c, x0 + (x1 - x0) * k, y0 + (y1 - y0) * k, u
         return self.move(s, t)
     def move(self, s, t):
         ih, iw = self.L[s["image"]]["img"].shape[:2]; u = EASE[s.get("curve", "ease")](one((t - s["a"]) / (s["b"] - s["a"]))); z0, z1 = s["z"]; z = z0 ** (1 - u) * z1 ** u; k = u if z0 == z1 else (1 / z - 1 / z0) / (1 / z1 - 1 / z0); c1 = s.get("c1", s["c0"])
@@ -97,7 +98,7 @@ class Film:
             if T["clouds"]: f *= 1 + sky * (vfx.mist(g, t, 2.2, 22) - .5) * T["clouds"]      # moving clouds
             if bolt > .01: f += sky * bolt * np.array([70, 88, 130], np.float32)
         if fx.get("fog") and out:                                         # fog rolls behind the house, and a little in front
-            a = vfx.mist(g, t, 5, 15) ** 2 * fx["fog"] * np.exp(-((yy - px((0, L["ground"]))[1] + 260) / 430) ** 2)[..., None]; a *= (1 - .75 * hide) if "mask" in L else (1 - .5 * hide); f += (np.array(T["fog_col"], np.float32) - f) * a
+            a = vfx.mist(g, t, 5, 15) ** 2 * fx["fog"] * np.exp(-((yy - px((0, L["ground"]))[1] + 260) / 430) ** 2)[..., None]; a *= (1 - .75 * hide) if "mask" in L else (1 - .5 * hide) if hide is not None else 1; f += (np.array(T["fog_col"], np.float32) - f) * a
         for q in self.types: self.type3d(q, s, t, L, hide, px, sc)
         if bolt > .01: f *= 1 + bolt * .75
         if fx.get("headlights") is not None:                              # a car passes and its lights sweep the house
@@ -115,7 +116,7 @@ class Film:
         
     def type3d(self, q, s, t, L, hide, px, sc):
         """3D letters standing behind the house. They belong to the photo, so they move with the camera."""
-        if t < q["t0"] or s["n"] not in q["shots"] or hide is None: return
+        if t < q["t0"] or t >= q["t1"] or s["n"] not in q["shots"] or hide is None: return
         x0, y0, size = q["on"][s["image"]]; k = sc * size / 420; cx, cy = px((x0, y0)); sweep = -300 + ((t - q["t0"]) % 2.6) * 1400
         for i, (spr, dx, dy) in enumerate(q["spr"]):
             a = one((t - q["t0"] - i * .06) / (.20 if self.T["enter"] == "slam" else .75)); e = 1 - (1 - a) ** 4
@@ -129,7 +130,9 @@ class Film:
     def frame(self, t):
         link = next((x for x in self.links if x[0] <= t < x[1]), None)
         if link and link[2] != "glide":
-            a, b, kind, s0, s1 = link; self.photo(s0, t); A = self.f.copy(); self.photo(s1, t); sc, x, y, _ = self.cam(s1, t); self.f[:] = trans.blend(kind, A, self.f, (t - a) / (b - a), t, self.T, (self.L[s1["image"]]["ground"] * .86 - y) * sc + H / 2, self.b)
+            a, b, kind, s0, s1 = link; self.photo(s0, t); A = self.f.copy(); self.photo(s1, t); sc, x, y, _ = self.cam(s1, t); px = lambda q: ((q[0] - x) * sc + W / 2, (q[1] - y) * sc + H / 2)
+            if kind == "gate": self.f[:] = trans.gate(A, self.f, (t - a) / (b - a), self.ep.GATE, px)
+            else: self.f[:] = trans.blend(kind, A, self.f, (t - a) / (b - a), t, self.T, (self.L[s1["image"]]["ground"] * .86 - y) * sc + H / 2, self.b)
         else: self.photo(self.shot(t), t)
         f = self.f; hit = sum(math.exp(-(t - k) * 4) * one((t - k) / .08) for k in self.keys if 0 <= t - k < .9); f *= 1 + .10 * hit       # key words lift the light, not the camera
         f *= np.clip(1 - self.T["vignette"] * R2, .16, 1); return np.clip(f, 0, 255).astype(np.uint8).tobytes()
@@ -170,11 +173,11 @@ class Film:
         c, k = T["cap"], T["key"]; dark = "&H00081018,&H48000000"
         (self.root / "captions.ass").write_text("[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 2\nScaledBorderAndShadow: yes\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, Italic, Spacing, BorderStyle, Outline, Shadow, Alignment\n" + "\n".join(
             [f"Style: {n},{q['fam']},{q['size']},&H00{q['col'][2:-1]},{dark},{q['b']},{q['i']},0,1,4,4,5" for n, q in (("Cap", c), ("Key", k))] + [f"Style: Count,{k['fam']},168,&H00{k['col'][2:-1]},{dark},{k['b']},0,0,1,4,5,5", f"Style: Place,Instrument Sans,36,&H00F2FAFF,{dark},-1,0,14,1,3,2,5",
-             f"Style: Small,Instrument Sans,26,&H00F2FAFF,{dark},-1,0,5,1,2.5,1,5", f"Style: Tag,Instrument Sans,54,&H00F2FAFF,{dark},-1,0,0,1,3.5,2,5", f"Style: Line,Arial,20,&H00{k['col'][2:-1]},{dark},0,0,0,1,1,1,7"]) + "\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n" + "\n".join(ev) + "\n", encoding="utf-8-sig")
+             f"Style: Small,Instrument Sans,32,&H00F2FAFF,{dark},-1,0,5,1,2.5,1,5", f"Style: Tag,Instrument Sans,54,&H00F2FAFF,{dark},-1,0,0,1,3.5,2,5", f"Style: Line,Arial,20,&H00{k['col'][2:-1]},{dark},0,0,0,1,1,1,7"]) + "\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n" + "\n".join(ev) + "\n", encoding="utf-8-sig")
 
     def cues(self):
         C = []; at = self.w.at; N = self.look == "noir"
-        for a, b, kind, *_ in self.links: C += {"push": [(a - .05, "whoosh-cinematic", .07)], "rise": [(a, "thunder", .12), (a, "riser", .03)]}.get(kind, [(a, "air", .05)] if kind != "glide" else [(a, "whoosh", .03)])
+        for a, b, kind, *_ in self.links: C += {"push": [(a - .05, "whoosh-cinematic", .07)], "rise": [(a, "thunder", .12), (a, "riser", .03)], "gate": [(a, "gate", .10), (a, "riser", .03)]}.get(kind, [(a, "air", .05)] if kind != "glide" else [(a, "whoosh", .03)])
         C += [(b, "thunder", .13) for b in self.bolts]
         for x in self.types: C.append((max(x["t0"] + (.14 if N else 0), 0), "impact-bass-2" if N else "impact-bass-1", .10 if N else .06))
         for s in self.ep.SHOTS:

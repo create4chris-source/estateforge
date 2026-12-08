@@ -4,10 +4,12 @@ soft: melt and sun (Golden Hour), fog and shade (Noir). For quiet lines.
 fast: push. One forward move through both photos. Only where the story speeds up.
 glide: two framings of the same photo. The camera simply travels between them (see estate.py).
 rise: for a locked pair. The new surroundings grow out of the ground while the house stays.
-time: for a locked pair. Time passes."""
+time: for a locked pair. Time passes.
+gate: for a locked pair. Closed gates swing open."""
 import math
 
 import numpy as np
+from PIL import Image, ImageDraw
 from scipy import ndimage as nd
 
 import vfx
@@ -30,6 +32,18 @@ def orbs(f, t, a):
     for x, y, r, v in ORBS:
         R = 26 + 78 * r; cx, cy = (x * 1300 + t * (24 + 46 * v)) % 1300 - 110, 160 + y * 1250 + 22 * math.sin(t + x * 9); y0, y1, x0, x1 = (int(max(0, min(q, m))) for q, m in ((cy - R - 6, H), (cy + R + 6, H), (cx - R - 6, W), (cx + R + 6, W)))
         if y1 > y0 and x1 > x0: d = np.sqrt((yy[y0:y1, x0:x1] - cy) ** 2 + (xx[y0:y1, x0:x1] - cx) ** 2); f[y0:y1, x0:x1] += (np.clip((R - d) / 5, 0, 1) * (.65 + .35 * np.clip(d / R, 0, 1)) * a * (16 + 26 * v))[..., None] * WARM / 255
+
+def gate(A, B, p, G, px):
+    """Two closed gate leaves swing open on their hinges. A = closed, B = open, same camera.
+    G = dict(left=outline of the left leaf, right=outline, open=(width, height) of an open leaf compared with a closed one, eye=row that stays level)."""
+    e = p * p * p * (p * (6 * p - 15) + 10); m = ss(np.float32(p), 0, .22); f = A * (1 - m) + B * m; kx, ky = (1 + (q - 1) * e for q in G["open"]); fade = 1 - ss(np.float32(p), .84, 1)
+    for side in ("left", "right"):
+        P = np.array([px(q) for q in G[side]], np.float32); hinge = P[0, 0]; tip = P[np.abs(P[:, 0] - hinge).argmax(), 0]; eye = px((0, G["eye"]))[1]; k = Image.new("L", (W, H)); ImageDraw.Draw(k).polygon([tuple(q) for q in P], fill=255); k = np.asarray(k, np.float32) / 255
+        u = (xx - hinge) / ((tip - hinge) * kx); w = np.clip(1 + (ky - 1) * np.clip(u, 0, 1), .3, 1); u = u * ky / w if ky < 1 else u; sx = np.broadcast_to(hinge + u * (tip - hinge), (H, W)); sy = np.broadcast_to(eye + (yy - eye) / w, (H, W)); on = nd.map_coordinates(k, (sy, sx), order=1, cval=0)
+        a = (on * fade)[..., None]; b = np.nonzero(on.max(1))[0]; c = np.nonzero(on.max(0))[0]
+        if not len(b): continue
+        s = (slice(b[0], b[-1] + 1), slice(c[0], c[-1] + 1)); leaf = np.stack([nd.map_coordinates(A[..., i], (sy[s], sx[s]), order=1, mode="nearest") for i in range(3)], 2); f[s] += (leaf * (1 - .25 * math.sin(math.pi * e)) - f[s]) * a[s]
+    return f
 
 def blend(kind, A, B, p, t, T, ground, buf):
     q = math.sin(math.pi * p); e = p * p * (3 - 2 * p)

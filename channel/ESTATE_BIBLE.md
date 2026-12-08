@@ -12,7 +12,7 @@ A premium Short made from realistic images, with effects, light and type that li
 - Both templates work for all five niches. `skills/estateforge/SKILL.md` has the recipe for each niche.
 - Something changes on screen at least every 1.5 seconds.
 - **Transitions follow the mood.** Soft lines get soft transitions, and fast ones are only for moments when the story speeds up. The camera glides in one direction and never pumps in and out.
-- 3D type behind the house is one price or one short word. Use it two or three times at most.
+- 3D type behind the house is one price or one short word. Use it two or three times at most, or once per rank and price in a countdown.
 
 ## 2. The special part: the locked camera
 
@@ -49,7 +49,7 @@ Write `episode.py` in the episode folder, starting from `examples/ep01-she-said-
 - Slow push-in with a light handheld drift. No frame stays still for more than 2 seconds.
 - Outline the house in `subject`, so the background moves separately and type can stand behind it.
 - Move from a wide view to a detail inside the same photo as one camera move.
-- Locked pairs use `rise` when something is built, and `time` when time passes.
+- Locked pairs use `rise` when something is built, `time` when time passes, and `gate` when closed gates open.
 - Light film grain. No neon.
 - Real sound under every shot: traffic, birds, a door, footsteps, construction, wind, room tone.
 

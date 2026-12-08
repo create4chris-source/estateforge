@@ -66,6 +66,7 @@ The transition follows the mood of the line being spoken.
 | `fast` | The story speeds up: a big number, a shock. Once or twice in a video | One forward push | One forward push |
 | `rise` | Locked pair: something is built or appears | It grows out of the ground in dust | The same, in warm dust |
 | `time` | Locked pair: hours or years pass | Slow dissolve through the dark | Slow dissolve through warm light |
+| `gate` | Locked pair: closed gates, then open gates | The gates swing open | The same |
 
 - The camera always glides forward, at about 4 percent per second, with `curve="lin"`. Never alternate in and out.
 - Allow one pull-back in a video, and only for the reveal (`curve="late"`).
@@ -73,12 +74,28 @@ The transition follows the mood of the line being spoken.
 - Give each shot 1.5 to 3 seconds. Let the voice breathe: 0.45 to 0.7 seconds between lines.
 - Key words lift the light. They never jolt the camera.
 
+## Countdowns (top 3, top 5)
+
+Start from `examples/ep03-nigeria-top-3/episode.py`.
+
+- The rank number stands behind each house as 3D type. The price replaces it.
+- Give each house three shots: outside with the number, one luxury detail, then outside with the price (`link="fast"`).
+- Save the gates for number one. Ask for the open gates first, then an edit with the gates closed.
+- Use `to` on a 3D type to swap it for the next one, for example `$700M` to `₦700M`.
+- The ranking uses reported prices. Say "reported", and label the images "AI recreation".
+
+## Houses at night in Noir
+
+- `keep` = outlines that are never sky. White houses under a white sky need it.
+- `lights` = `windows`, `lamps`, `mirror` (row where water or wet ground starts) and `dim` (darkens pale ground). It switches the house on.
+- `lift` below 1 brightens a dark interior.
+
 ## Keep them watching
 
 - Frame 0 shows the 3D price or word. Never open on a plain photo.
 - Something happens at least every 1.5 seconds: a transition, a key word, a counter, a tag, lightning, headlights or a light sweep on the type. Use events inside the shot, not more cuts.
 - Choose 3 to 5 `KEY` words: numbers and turning points only.
-- Use one counter and one or two `TAGS`. More looks cheap.
+- Use at most one counter and two `TAGS`. More looks cheap.
 - Finish on a slow `dive` towards a window or a door.
 
 ## Never

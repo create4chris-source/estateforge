@@ -24,6 +24,9 @@ def car():
     n = int(1.7 * SR); t = np.arange(n) / SR; x = band(n, 70, 1500) * np.exp(-((t - .8) / .34) ** 2); return x / np.abs(x).max()
 def air():
     n = int(1.3 * SR); t = np.arange(n) / SR; x = band(n, 250, 3200) * np.sin(np.pi * t / 1.3) ** 2; return x / np.abs(x).max()
+def gate():
+    """Heavy iron gates: a latch, a low groan, a soft stop."""
+    n = int(2.3 * SR); t = np.arange(n) / SR; f = 74 + 16 * np.sin(2 * np.pi * .6 * t) + 5 * np.sin(2 * np.pi * 3.1 * t); x = np.tanh(3 * np.sin(2 * np.pi * np.cumsum(f) / SR)) * .22 * (.6 + .4 * np.sin(2 * np.pi * 17 * t)) * np.sin(np.pi * t / 2.3) ** 1.5 + band(n, 40, 420) * .5 * np.sin(np.pi * t / 2.3); put(x, 0, clank(210), .7); put(x, 1.8, clank(120), .5); return x / np.abs(x).max()
 def tick():
     t = np.arange(int(.03 * SR)) / SR; return np.sin(2 * np.pi * 2100 * t) * np.exp(-t * 240)
 
@@ -69,7 +72,7 @@ def mix(ep, T, cues, beats, root, total, out):
         if not getattr(ep, "MUSIC_LICENCE", None): sys.exit("MUSIC_FILE needs MUSIC_LICENCE: where the commercial licence comes from")
         m = load_audio(root / ep.MUSIC_FILE)[:n]; m = np.pad(m, (0, n - len(m))) / np.abs(m).max()
     else: m = score(T, beats, total); m = np.pad(m, (0, max(0, n - len(m))))[:n]
-    x += m * getattr(ep, "MUSIC", .2) * duck; fx = np.zeros(n); made = dict(thunder=thunder, car=car, air=air, tick=tick)
+    x += m * getattr(ep, "MUSIC", .2) * duck; fx = np.zeros(n); made = dict(thunder=thunder, car=car, air=air, tick=tick, gate=gate)
     for s in ep.SHOTS: put(fx, s["t0"] - .05, ambience(s["bed"], s["t1"] - s["t0"] + .15), s.get("vol", .13))
     for t, name, g in cues: put(fx, t, made[name]() if name in made else load_audio(SFX / f"{name}.mp3"), g)
     x += fx * (.35 + .65 * duck); sf.write(out, np.stack([x, x], 1) * .6, SR, subtype="FLOAT")

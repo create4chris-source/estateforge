@@ -106,11 +106,13 @@ def rays(sky, sun):
     acc = nd.gaussian_filter(acc / acc.max(), 1.2) * np.exp(-(((u - b) / w) ** 2 + ((v - a) / h) ** 2) * 2.2); return np.repeat(acc[..., None], 3, 2).astype(np.float32)
 
 def letters(text, font, size, mat):
-    """One 3D sprite per letter: lit face, bevelled edge, extruded side, soft shadow. Returns [(sprite, x offset from centre)]."""
-    F = ImageFont.truetype(str(font), size); total = F.getlength(text); pad, dep = int(size * .16), max(6, int(size * .05)); out = []
+    """One 3D sprite per letter: the naira sign is an N with two bars, because few fonts have one; lit face, bevelled edge, extruded side, soft shadow. Returns [(sprite, x offset from centre)]."""
+    F = ImageFont.truetype(str(font), size); naira = [c == "\u20a6" for c in text]; text = text.replace("\u20a6", "N"); total = F.getlength(text); pad, dep = int(size * .16), max(6, int(size * .05)); out = []
     for i, ch in enumerate(text):
         if ch == " ": continue
-        x0 = F.getlength(text[:i + 1]) - F.getlength(ch); w = int(F.getlength(ch)) + 2 * pad; h = int(size * 1.25) + 2 * pad; m = Image.new("L", (w, h)); ImageDraw.Draw(m).text((pad, pad + size), ch, font=F, fill=255, anchor="ls"); m = np.asarray(m, np.float32) / 255
+        x0 = F.getlength(text[:i + 1]) - F.getlength(ch); w = int(F.getlength(ch)) + 2 * pad; h = int(size * 1.25) + 2 * pad; m = Image.new("L", (w, h)); ImageDraw.Draw(m).text((pad, pad + size), ch, font=F, fill=255, anchor="ls")
+        if naira[i]: [ImageDraw.Draw(m).rectangle((pad * .78, pad + size * (1 - y), w - pad * .78, pad + size * (1.048 - y)), fill=255) for y in (.43, .31)]
+        m = np.asarray(m, np.float32) / 255
         side = np.zeros_like(m)
         for k in range(dep, 0, -1): side = np.maximum(side, nd.shift(m, (k, k * .55), order=0))
         top, mid, low = (np.array(c, np.float32) for c in mat["face"]); g = np.clip((np.arange(h) - pad - size * .2) / (size * .85), 0, 1)[:, None, None]; face = np.where(g < .5, top + (mid - top) * g * 2, mid + (low - mid) * (g * 2 - 1)) * np.ones((h, w, 1), np.float32)
