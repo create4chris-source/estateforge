@@ -29,7 +29,7 @@ Each shape uses a locked camera: two or more images from exactly the same spot, 
 
 ## Usage
 
-1. Copy `skills/estateforge` into `~/.claude/skills/`.
+1. Open this repository in Claude Code and the skill loads by itself. To use it in other folders too, copy `.claude/skills/estateforge` into `~/.claude/skills/`.
 2. Give Claude one line: the template, the niche and the topic. For example: `Noir, They Refused to Sell, the Boston skinny house`.
 3. Claude checks the facts, writes the script and gives you the image prompts.
 4. Generate the images in Gemini, save them in the folder Claude names, and say "images ready".
@@ -53,7 +53,7 @@ The episode folder holds `episode.py` and an `images` folder with `01.jpg`, `02.
 - Sound effects as MP3 files in `~/video-studio/assets/sfx`, or in the folder set in `ESTATE_SFX`
 - Bodoni MT for the giant type (it comes with Microsoft Office). Without it, the engine uses Instrument Serif.
 
-The Instrument fonts in `engine/fonts` use the SIL Open Font License. `skills/` and `tools/` hold the music and audio helpers from ShortsForge.
+The Instrument fonts in `engine/fonts` use the SIL Open Font License. `.claude/skills/` and `tools/` hold the music and audio helpers from ShortsForge.
 
 ## Monetization
 

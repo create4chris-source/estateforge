@@ -9,7 +9,7 @@ The user gives one line: a niche, a template and a topic. You do everything exce
 
 Example: `Golden Hour, The Mansion Nobody Wants, the $500 million house`
 
-The repository is at `~/Claude-Skills-Pack/estateforge` unless the user says otherwise. Read `channel/ESTATE_BIBLE.md` there before you start. Put episodes in `~/Downloads/real estate/<slug>/`.
+If the current folder has `engine/estate.py`, it is the repository. Otherwise the repository is at `~/Claude-Skills-Pack/estateforge` unless the user says otherwise. Read `channel/ESTATE_BIBLE.md` there before you start. Put episodes in `~/Downloads/real estate/<slug>/`. In a cloud session, read "Phone sessions" in `CLAUDE.md` first: files there are temporary and the build needs the laptop.
 
 ## Fill the gaps yourself
 

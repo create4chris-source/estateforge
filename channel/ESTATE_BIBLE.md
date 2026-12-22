@@ -9,7 +9,7 @@ A premium Short made from realistic images, with effects, light and type that li
 - Realistic images carry every shot. **No drawings, no illustration, no cartoon and no flat graphics in place of a photo.**
 - **No progress bar, timer line or bar of any kind that shows how far the video has played.**
 - There are two templates, Noir and Golden Hour. **They are separate. One video uses one template from start to finish.**
-- Both templates work for all five niches. `skills/estateforge/SKILL.md` has the recipe for each niche.
+- Both templates work for all five niches. `.claude/skills/estateforge/SKILL.md` has the recipe for each niche.
 - Something changes on screen at least every 1.5 seconds.
 - **Transitions follow the mood.** Soft lines get soft transitions, and fast ones are only for moments when the story speeds up. The camera glides in one direction and never pumps in and out.
 - 3D type behind the house is one price or one short word. Use it two or three times at most, or once per rank and price in a countdown.
