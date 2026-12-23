@@ -28,7 +28,7 @@
    "shots": [{"img": 2, "at": 0, "cut": "door", "move": "push"}],
    "show": [{"do": "board", "rows": ["HONG KONG"], "at": 0.25, "to": "23-0.15", "y": 330}, {"do": "area", "m2": 23, "before": [16], "max": 62, "things": "bed", "text": "Hong Kong", "at": "23-0.1", "to": "end"}]},
   {"id": "dubai", "say": "Dubai gives you 62. A real one-bedroom flat, with space to walk.", "key": ["Dubai", "62"],
-   "shots": [{"img": 3, "at": 0, "cut": "door", "move": "push"}, {"img": 3, "at": "with", "move": "orbit_r", "z": [1.2, 1.25]}],
+   "shots": [{"img": 3, "at": 0, "cut": "door", "move": "push"}, {"img": 3, "at": "with", "move": "orbit_r", "z": [1.5, 1.65], "focus": [0.6, 0.58]}],
    "show": [{"do": "area", "m2": 62, "before": [16, 23], "max": 62, "things": "bed", "text": "Dubai", "at": "62-0.1", "to": "with"}]},
   {"id": "tease", "say": "But I didn't expect what's behind the last door.", "key": ["last", "door"],
    "shots": [{"img": 3, "at": 0, "move": "dive_in", "z": [1.2, 1.5]}],
@@ -40,7 +40,8 @@
    "shots": [{"img": 4, "at": 0, "move": "orbit_l"}],
    "show": [{"do": "count", "value": 22, "suffix": "x", "label": "Monaco flats", "at": 0.3, "secs": 0.8, "y": 560}]},
   {"id": "take", "say": "These are luxury prices, so a normal street costs less. But I know which door I'd pick.", "key": ["luxury", "door"],
-   "shots": [{"img": 4, "at": 0, "move": "push", "z": [1.2, 1.4], "focus": [0.5, 0.45]}, {"img": 4, "at": "But", "move": "hold", "z": [1.05, 1.1]}]},
+   "shots": [{"img": 4, "at": 0, "move": "push", "z": [1.2, 1.4], "focus": [0.5, 0.45]}, {"img": 1, "at": "But-0.1", "cut": "door", "move": "push"}, {"img": 4, "at": "door-0.1", "cut": "door", "move": "push"}],
+   "show": [{"do": "bars", "items": [["Monaco", 16, "16 m²"], ["Hong Kong", 23, "23 m²"], ["Dubai", 62, "62 m²"], ["Bengaluru", 357, "357 m²"]], "hot": 3, "every": 0.25, "at": "luxury-0.3", "to": "But-0.15"}]},
   {"id": "loop", "say": "Unless you really need that sea view.", "key": ["sea"],
    "shots": [{"img": 1, "at": 0.1, "cut": "flaps", "move": "pull"}]}
  ]

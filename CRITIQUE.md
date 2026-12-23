@@ -35,6 +35,21 @@ Each round: look at the frames, measure the files, write down what is weak, fix 
 | 87 MB for 33 seconds | Lower bitrate limit |
 | A stand-in picture did not match its prompt, so "every light goes on" showed daylight | The right picture is in place. This is why step 2 of the skill says to look at every image before building |
 
-## Round 3: the five finished videos
+## Round 3: the finished videos, watched from start to end
 
-In progress.
+| Weakness found | Fix |
+|---|---|
+| The last third went flat. After the reveal, one demo showed a nearly empty room for 5 seconds | Every closing section now has a graphic with a number in it: four cities side by side, a price that climbs, a price that falls |
+| `guard` had passed that stretch, because it counted any small zoom on the same photo as something new | A zoom now counts only if it changes by 18% or more. A new check reports any stretch over 5 seconds without a graphic. It found weak spots in 4 of the 5 demos, all fixed |
+| The sound nearly stopped before the loop, so the replay had a hole in it | The music now carries across the seam, and the ending is a tenth of a second shorter |
+| The shade behind the captions looked like a grey stripe on pale floors, and stayed when no words were on screen | It is lighter and rounder, and fades in and out with the words |
+| Orbit and hold shots moved so slowly they looked still behind a graphic | More movement in both |
+| Titles outgrew the frame on strong zooms | Titles stop growing at a safe width |
+| Coloured numbers were hard to read over red roofs | Numbers can sit on a dark card (`panel`) |
+
+## What is still weak
+
+- Nobody has listened to these videos. Loudness, timing and gaps are measured, but pronunciation and the feel of the music need a human ear. Listen for Ikoyi, Ikate, Lekki, Bengaluru and Igbo.
+- The built-in voice has no Nigerian accent.
+- The demo pictures are simple 3D stand-ins. Real Gemini images will look better, but they will also bring faults the stand-ins do not have, such as bent walls.
+- No video has been published yet, so there is no retention data. The timing rules come from published advice and from other channels, not from this one.

@@ -37,7 +37,8 @@
   {"id": "lost", "say": "Four years. 85 square metres, gone.", "key": ["85", "gone"],
    "shots": [{"img": 2, "at": 0, "move": "push", "z": [1.2, 1.35]}]},
   {"id": "take", "say": "Land went up and the naira went down. I'd say you're paying for both.", "key": ["naira", "both"],
-   "shots": [{"img": 3, "at": 0, "cut": "tear", "move": "orbit_l"}, {"img": 3, "at": "I'd", "move": "hold", "z": [1.4, 1.5], "focus": [0.6, 0.5]}]},
+   "shots": [{"img": 3, "at": 0, "cut": "tear", "move": "orbit_l"}, {"img": 3, "at": "I'd", "move": "push", "z": [1.4, 1.6], "focus": [0.6, 0.5]}],
+   "show": [{"do": "count", "from": 0.42, "value": 1.5, "decimals": 2, "panel": true, "prefix": "₦", "suffix": "M", "label": "one square metre, Lekki 1", "at": "went", "to": "end-0.1", "secs": 0.9, "y": 560}]},
   {"id": "loop", "say": "So before you call that agent, ask yourself.", "key": ["agent"],
    "shots": [{"img": 1, "at": 0.1, "cut": "scan", "move": "pull"}]}
  ]

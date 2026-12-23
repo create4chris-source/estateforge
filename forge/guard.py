@@ -60,8 +60,11 @@ def check(ep, root=None, past=()):
 def timeline(root):
     """After the voice exists: how long does the screen ever go without something new?"""
     from .film import Film
-    F = Film(root, plan=True); ev = sorted({0., F.total, *(s["t0"] for s in F.shots), *(q["t0"] for q in F.gfx + F.solids if q["do"] not in QUIET), *(q["t0"] + e for q in F.gfx for e in (q["every"] if isinstance(q.get("every"), list) else [i * q.get("every", .45) + .3 for i in range(len(q.get("rows", q.get("items", []))))] if q["do"] != "board" else []) if q["t0"] + e < F.total)}); gap, at = max((b - a, a) for a, b in zip(ev, ev[1:])); w = len(F.words) / F.words[-1]["end"] * 60; first = next(e for e in ev if e > 0)
-    return [("PASS" if gap <= 3.2 else "FIX", "something new", f"longest wait {gap:.1f} s, at {at:.1f} s" + ("" if gap <= 3.2 else ". Add a shot or a graphic there")), ("PASS" if first <= 3.2 else "FIX", "first change", f"at {first:.1f} s"), ("PASS" if 20 <= F.total <= 45 else "FIX", "running time", f"{F.total:.1f} s, {w:.0f} words a minute"), ("PASS" if len(ev) / F.total >= .45 else "FIX", "pace", f"{len(ev) - 1} changes, one every {F.total / (len(ev) - 1):.1f} s")]
+    F = Film(root, plan=True); S_ = F.shots; fresh = [b for a, b in zip([None] + S_, S_) if a is None or b.get("cut") or a["img"] != b["img"] or abs(F.cam(b, b["t0"])[0] / F.cam(a, b["t0"])[0] - 1) > .18]      # a nudge on the same photo is not something new
+    on = sorted((q["t0"], q["t1"]) for q in F.gfx + F.solids if q["do"] not in QUIET); bare, end = (0., 0.), 0.
+    for a, b in on + [(F.total, F.total)]: bare = max(bare, (a - end, end)); end = max(end, b)
+    ev = sorted({0., F.total, *(s["t0"] for s in fresh), *(q["t0"] for q in F.gfx + F.solids if q["do"] not in QUIET), *(q["t0"] + e for q in F.gfx for e in (q["every"] if isinstance(q.get("every"), list) else [i * q.get("every", .45) + .3 for i in range(len(q.get("rows", q.get("items", []))))] if q["do"] != "board" else []) if q["t0"] + e < F.total)}); gap, at = max((b - a, a) for a, b in zip(ev, ev[1:])); w = len(F.words) / F.words[-1]["end"] * 60; first = next(e for e in ev if e > 0)
+    return [("PASS" if gap <= 3.2 else "FIX", "something new", f"longest wait {gap:.1f} s, at {at:.1f} s" + ("" if gap <= 3.2 else ". Add a shot or a graphic there")), ("PASS" if bare[0] <= 5 else "FIX", "bare picture", f"longest stretch without a graphic {bare[0]:.1f} s, at {bare[1]:.1f} s"), ("PASS" if first <= 3.2 else "FIX", "first change", f"at {first:.1f} s"), ("PASS" if 20 <= F.total <= 45 else "FIX", "running time", f"{F.total:.1f} s, {w:.0f} words a minute"), ("PASS" if len(ev) / F.total >= .45 else "FIX", "pace", f"{len(ev) - 1} changes, one every {F.total / (len(ev) - 1):.1f} s")]
 
 
 def ledger(root):

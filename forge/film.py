@@ -15,10 +15,10 @@ from .templates import build
 
 # move: zoom from/to, sideways, up and forward travel. Travel is what makes near things pass far things.
 MOVES = dict(
-    push=dict(z=(1.05, 1.17), dz=(.0, .26)), pull=dict(z=(1.22, 1.05), dz=(.24, .0)), drift=dict(z=(1.07, 1.11), tx=(-34, 34)),
-    orbit_l=dict(z=(1.10, 1.13), tx=(-78, 78), dz=(.0, .06)), orbit_r=dict(z=(1.10, 1.13), tx=(78, -78), dz=(.0, .06)),
+    push=dict(z=(1.05, 1.17), dz=(.0, .26)), pull=dict(z=(1.22, 1.05), dz=(.24, .0)), drift=dict(z=(1.06, 1.14), tx=(-46, 46)),
+    orbit_l=dict(z=(1.08, 1.17), tx=(-86, 86), dz=(.0, .10)), orbit_r=dict(z=(1.08, 1.17), tx=(86, -86), dz=(.0, .10)),
     crane_up=dict(z=(1.10, 1.14), ty=(84, -64)), crane_down=dict(z=(1.14, 1.08), ty=(-70, 78)),
-    dolly=dict(z=(1.26, 1.05), dz=(-.10, .42)), dive_in=dict(z=(1.06, 1.42), dz=(.0, .55), curve="in"), dive=dict(z=(1.05, 2.1), dz=(.0, .6), curve="in"), hold=dict(z=(1.05, 1.08), dz=(0, .05)))
+    dolly=dict(z=(1.26, 1.05), dz=(-.10, .42)), dive_in=dict(z=(1.06, 1.42), dz=(.0, .55), curve="in"), dive=dict(z=(1.05, 2.1), dz=(.0, .6), curve="in"), hold=dict(z=(1.05, 1.11), dz=(0, .08)))
 
 
 def solid(text, path, size, mat):
@@ -35,7 +35,7 @@ def solid(text, path, size, mat):
 class Film:
     def __init__(self, root, plan=False):
         self.root = Path(root).resolve(); self.ep = ep = json.loads((self.root / "episode.json").read_text("utf-8")); self.T = T = build(ep["template"], ep.get("look", "day"), ep.get("seed", ep.get("number", 0))); self.P = T["P"]
-        p = self.root / "words.json"; self.words = json.loads(p.read_text("utf-8")) if p.exists() else self.guess(); self.total = round((self.words[-1]["end"] + ep.get("tail", .30)) * FPS) / FPS; self.keys = {}
+        p = self.root / "words.json"; self.words = json.loads(p.read_text("utf-8")) if p.exists() else self.guess(); self.total = round((self.words[-1]["end"] + ep.get("tail", .20)) * FPS) / FPS; self.keys = {}
         for b in ep["beats"]:
             for w in b.get("key", []): self.keys[id(self.find(b["id"], w))] = 1
         for w in self.words: w["key"] = id(w) in self.keys
@@ -150,7 +150,7 @@ class Film:
     def solid(self, q, s, t, f, Z, sc):
         """3D type standing in the scene at depth `z`: what is nearer covers it, and it moves with the camera."""
         z = q["z"] if "z" in q else self.stand(s, q); x, y = self.project(s, t, q["on"], z); k = sc * q.get("size", 330) / 420; en = q.get("enter", self.T["enter"]); a0 = t - q["t0"] if q["t0"] > .05 else t + 1.2; off = one((t - q["t1"] + .05) / .25); n = len(q["spr"]); fh, fw = f.shape[:2]
-        half = max(abs(dx) + spr.shape[1] * .36 for spr, dx, _ in q["spr"]) * k; y = max(y, fh * .075 + k * 420 * .40); x = min(max(x, half + fw * .03), fw * .97 - half) if half < fw * .47 else fw / 2      # a camera push never carries the title off the screen
+        half = max(abs(dx) + spr.shape[1] * .36 for spr, dx, _ in q["spr"]); k = min(k, fw * .465 / half); half *= k; y = max(y, fh * .075 + k * 420 * .40); x = min(max(x, half + fw * .03), fw * .97 - half) if half < fw * .47 else fw / 2      # a camera push never carries the title off the screen
         gl = -300 + ((t - q["t0"]) % 2.8) * 1300
         for i, (spr, dx, dy) in enumerate(q["spr"]):
             a = a0 - i * .05
@@ -171,7 +171,8 @@ class Film:
         if self.ring and r > 0:                                             # the seam: the end melts into frame 0, so the loop has no edge
             f = f.copy(); e = smooth((r + 1 / FPS) / self.ring); self.photo(self.shots[0], 0., self.g, self.Zb); f = np.ascontiguousarray(f + (self.g - f) * e, np.float32)
         y = next((q["cap_y"] for q in self.gfx if "cap_y" in q and q["t0"] <= t < q["t1"]), self.T["cap_y"])
-        if text: a = max(int(y) - 250, 0); r = np.arange(a, min(int(y) + 210, H)); f = f if f.flags.writeable else f.copy(); f[a:a + len(r)] *= (1 - .34 * np.exp(-((r - y + 40) / 105.) ** 2))[:, None, None].astype(np.float32)     # a soft shade behind the captions, on any picture
+        near = min([max(g[0]["start"] - .08 - t, t - stop + .12, 0.) for g, stop in self.G] or [9.]); on = smooth(one(1 - near / .22))
+        if text and on > 0: a = max(int(y) - 380, 0); r = np.arange(a, min(int(y) + 320, H)); f = f if f.flags.writeable else f.copy(); x = (np.arange(W) - W / 2) / 430.; lum = float(f[a + 100:a + len(r) - 60:8, 200:W - 200:8, :3].mean()) / (1. if f.max() <= 4 else 255.); f[a:a + len(r)] *= (1 - on * (.08 + .24 * one((lum - .15) / .35)) * np.exp(-((r - y + 40) / 150.) ** 2)[:, None] * np.exp(-x ** 4)[None])[:, :, None].astype(np.float32)     # a soft shade behind the captions, darker on pale pictures
         lens.finish(f, self.out, self.T["vignette"], 1., 1., 1., int(t * FPS), self.T["grain"])
         if text:
             k = Ink(self.out)

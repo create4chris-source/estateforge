@@ -51,6 +51,7 @@ def count(k, a, left, q, P, film, t):
     D = q.get("secs", .9); v0, v1 = q.get("from", 0), q["value"]; y = q.get("y", 560); f = P["head"]; s = money(v1, q); z = fit(s, f, q.get("size", 210), 900); o = gone(left); w = width(s, f, z); x = W / 2 - w / 2; n = len(s); b = spring(a, 2.6, .5); land = one((a - D) / .001) * math.exp(-max(a - D, 0) * 7); col = P["accent"] if q.get("hot", 1) else P["paper"]; up = v1 >= v0
     with k.at(W / 2, y, (.8 + .2 * b) * (1 + .09 * land), rot=-2.2 * land):
         k.c.translate(-W / 2, 0)
+        if q.get("panel"): hw = max(w / 2, 300) + 56; k.rect(W / 2 - hw, -z * .92 - 20, W / 2 + hw, z * .42 + (62 if q.get("label") else 0), P["dark"], .86 * one(a / .15) * (1 - o), 30)      # for busy pictures
         for i, ch in enumerate(s):
             cw = width(ch, f, z); Dk = D * (.62 + .38 * (i + 1) / n); u = 1 - (1 - one(a / Dk)) ** 3
             if ch.isdigit() and u < 1:

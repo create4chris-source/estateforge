@@ -46,7 +46,7 @@ Every one takes `at`, `to` and usually `y`.
 |---|---|
 | `solid` | 3D type standing in the photo: `text`, `on` [x, y], `size`, `enter` (`slam`, `drop`, `rise`). Leave out `z` and it stands on whatever is below it; `z: 0.02` puts it behind everything, in the sky |
 | `place` | `text`, `sub` |
-| `count` | `value`, `from`, `prefix`, `suffix`, `decimals`, `label`, `secs` |
+| `count` | `value`, `from`, `prefix`, `suffix`, `decimals`, `label`, `secs`, `panel`: true puts it on a dark card, for busy pictures |
 | `big` | `text` with `\|` between lines, `hot` = line in colour |
 | `tag` | `text`, `point` [x, y] on the photo, `move` [dx, dy] |
 | `stamp` | `text`, `rot`, `color` |

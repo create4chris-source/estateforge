@@ -94,6 +94,7 @@ def mix(film, out):
     else: M = score(T["score"], T["seed"] * 31 + 7, total, [], reveal)
     M = M / rms(M) * V * db(mu.get("db", -13)); M = M * (1 - .55 * env)[:, None]; quiet = [film.time(b["id"], b["hush"]) for b in ep["beats"] if "hush" in b]
     for h in quiet: a, b = int(max(h - .10, 0) * SR), int((h + .55) * SR); w = np.ones(n); w[a:b] = .06; M *= soft(w, 1400)[:, None]         # music drops out just before the reveal
+    k = int(.32 * SR); g = min(max(V * db(-8) / max(rms(M[-k:]), 1e-6), 1), 4); w = np.ones(n); w[-k:] = np.linspace(1, g, k); M *= w[:, None]      # the music carries the last moment over the seam, so the loop has no hole
     F = np.zeros((n, 2)); cache = {}
     def place(t, name, g, pan=0.):
         if name not in cache: f = SFX / f"{name}.wav"; x = load(f) if f.exists() else getattr(y, name)(); k = int(.02 * SR); loud = max(rms(x[i:i + k * 5]) for i in range(0, max(len(x) - k * 5, 1), k * 2)); cache[name] = x / max(loud, 1e-6)

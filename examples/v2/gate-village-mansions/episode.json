@@ -27,7 +27,7 @@
   {"id": "nobody", "say": "Big gates. Nobody home.", "key": ["Nobody"],
    "shots": [{"img": 1, "at": 0, "move": "hold", "z": [1.5, 1.58], "focus": [0.5, 0.56]}, {"img": 3, "at": "Nobody-0.1", "cut": "power", "move": "push"}]},
   {"id": "weeks", "say": "There are 52 weeks in a year. BusinessDay says the owners mostly come back for two short visits, Christmas and Easter.", "key": ["52", "Christmas", "Easter"],
-   "shots": [{"img": 3, "at": 0, "move": "drift", "z": [1.2, 1.25]}, {"img": 3, "at": "BusinessDay", "move": "orbit_l", "z": [1.45, 1.55], "focus": [0.5, 0.6]}, {"img": 3, "at": "back", "move": "pull", "z": [1.3, 1.08], "focus": [0.5, 0.5]}],
+   "shots": [{"img": 3, "at": 0, "move": "drift", "z": [1.2, 1.25]}, {"img": 3, "at": "BusinessDay", "move": "orbit_l", "z": [1.6, 1.72], "focus": [0.5, 0.58]}, {"img": 3, "at": "back", "move": "pull", "z": [1.3, 1.08], "focus": [0.5, 0.5]}],
    "show": [{"do": "weeks", "on": [52, 15], "every": ["Christmas", "Easter"], "text": "2 VISITS A YEAR", "at": 0.1, "to": "end", "secs": 2.2, "y": 420}, {"do": "source", "text": "BusinessDay, October 2025", "at": "BusinessDay", "to": "end"}]},
   {"id": "bad", "say": "So as an investment, it's terrible. Unless rent was never the point.", "key": ["terrible", "rent"],
    "shots": [{"img": 4, "at": 0, "cut": "weave", "move": "orbit_r"}, {"img": 4, "at": "Unless", "move": "push", "z": [1.35, 1.5], "focus": [0.5, 0.62]}],
