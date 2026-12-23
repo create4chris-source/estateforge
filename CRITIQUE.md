@@ -33,3 +33,8 @@ Each round: look at the frames, measure the files, write down what is weak, fix 
 | The hook caption was already fading out on frame 0 when the first words were short | The first caption holds until its real end |
 | The engine refused to plan an episode that had no voice yet if one estimated shot was slightly short | It only stops the build on real voice timings. Found by a new test that draws every demo from start to loop |
 | 87 MB for 33 seconds | Lower bitrate limit |
+| A stand-in picture did not match its prompt, so "every light goes on" showed daylight | The right picture is in place. This is why step 2 of the skill says to look at every image before building |
+
+## Round 3: the five finished videos
+
+In progress.
