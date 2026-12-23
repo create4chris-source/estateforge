@@ -37,7 +37,7 @@
    "show": [{"do": "stamp", "text": "SOLD", "at": 0.15, "to": "end", "y": 620}]},
   {"id": "take", "say": "My rule after this one? A price is just a wish until somebody pays it.", "key": ["wish", "pays"],
    "shots": [{"img": 1, "at": 0, "move": "drift", "z": [1.6, 1.7], "focus": [0.3, 0.6]}, {"img": 2, "at": "wish-0.3", "cut": "light", "move": "hold", "z": [1.4, 1.5], "focus": [0.5, 0.38]}, {"img": 2, "at": "somebody", "move": "push", "z": [1.7, 1.95], "focus": [0.5, 0.56]}],
-   "show": [{"do": "count", "from": 500, "value": 126, "prefix": "$", "suffix": "M", "label": "what somebody paid", "at": "until", "to": "end", "secs": 0.9, "y": 470}]},
+   "show": [{"do": "count", "from": 500, "value": 126, "prefix": "$", "suffix": "M", "panel": true, "label": "what somebody paid", "at": "until", "to": "end", "secs": 0.9, "y": 470}]},
   {"id": "loop", "gap": 0.2, "say": "So next time you see a crazy listing, remember.", "key": ["crazy"],
    "shots": [{"img": 1, "at": "crazy", "cut": "shade", "move": "pull"}]}
  ]
