@@ -57,13 +57,28 @@ Write the way people talk. One idea per sentence, 20 words at most. Name the sou
 | A change every 2 to 4 seconds suits this niche | Likely. It matches channels that do well with narrated 3D stories |
 | 30 seconds is the best length | Not proven. Use the length the story needs, then check your own retention graph |
 
+**Views we checked ourselves, on 23 December 2026, all in the "They Refused to Sell" niche:**
+
+| Short | Views | Posted |
+|---|---|---|
+| [Family turns down $60 million](https://www.youtube.com/shorts/XWWlPpO5nGQ) | 26.9 million | May 2026 |
+| [Family turns down $50 million](https://www.youtube.com/shorts/x5cmS8Yr3QM) | 21.9 million | Dec 2025 |
+| [China's "Stubborn Nail"](https://www.youtube.com/shorts/xgr8aDhzO3I) | 6.9 million | Sep 2024 |
+| [Owner refuses $33 million](https://www.youtube.com/shorts/uIIDmTc7kAo) | 5.4 million | Jul 2023 |
+| [Nail house against development](https://www.youtube.com/shorts/0TviOl_wiwc) | 1.0 million | Sep 2024 |
+| [The highway went around it](https://www.youtube.com/shorts/XAduUHXaqBk) | 107,000 | Dec 2025 |
+| [China's famous nail house](https://www.youtube.com/shorts/kDNlrqcb7Ns) | 38,000 | Jun 2026 |
+| [You refused to sell your house](https://www.youtube.com/shorts/K1C7D1kGH9I) | 34,000 | Dec 2026 |
+
+The topic can travel very far, but it does not do the work alone: three of the eight stayed near 100,000 or below. The two biggest are about one family, one house and one huge number. We have not checked view counts for the other four niches.
+
 After every upload, open the retention graph. Find the first steep drop, look at what was on screen and being said there, and write it in the plan of the next episode.
 
 ## 6. Monetization rules
 
 YouTube and Meta decide who earns, and people review the whole channel. No template can promise it. These rules avoid the reasons they have published for refusing.
 
-**YouTube** pays for original content. It does not pay for mass-produced or repetitive videos, and it names image slideshows, templated storylines and AI videos with little narrative, commentary or educational value. AI tools are allowed. ([channel monetization policies](https://support.google.com/youtube/answer/1311392), [AI disclosure](https://support.google.com/youtube/answer/14328491), [spam policy](https://support.google.com/youtube/answer/2801973))
+**YouTube** pays for original content. It does not pay for mass-produced or repetitive videos, and it names image slideshows, templated storylines and AI videos with little narrative, commentary or educational value. AI tools are allowed. The page warns about content that "looks like it's made with a template", and says that if you use templates "the final product must still demonstrate your creative vision". It also refuses AI personas that give financial or investment advice. ([channel monetization policies](https://support.google.com/youtube/answer/1311392), [AI disclosure](https://support.google.com/youtube/answer/14328491), [spam policy](https://support.google.com/youtube/answer/2801973))
 
 **Meta** counts content as original when you made it or added real information, analysis or story. Narrating what is already on screen, borders, captions and speed changes do not count. Accounts that mostly post unoriginal content can lose reach and earnings. Content Monetization is by invitation. ([Meta, March 2026](https://about.fb.com/news/2026/03/rewarding-original-creators-on-facebook/), [monetization help](https://www.facebook.com/business/help/169845596919485))
 
@@ -75,10 +90,11 @@ What that means here:
 4. Change the questions, the number of beats and the order. Never swap the city name into an old script.
 5. Mix the channel. Use at least three of the five templates in any ten uploads, and put your own voice or face in some of them if you can. Your own voice is the strongest proof of a real creator.
 6. New music each time. The built-in score is written fresh from the seed. A licensed track needs its licence noted.
-7. Label realistic AI images: "Altered or synthetic content" on YouTube, "AI info" on Facebook. YouTube says the label does not limit reach or earnings; we found no such statement from Meta.
+7. Label realistic AI images: "Altered or synthetic content" on YouTube, "AI info" on Facebook. YouTube says the label alone does not limit reach or earnings; we found no such statement from Meta.
 8. Clone only your own voice, or the voice of a person who agreed in writing.
 9. Upload the clean file to each app. No TikTok watermark, and no re-upload of the same video.
 10. No engagement bait. Ask a real question instead.
+11. The AI voice explains prices and tells stories. It never plays an expert, and never tells anyone to buy, sell or invest. This matters most in "What Your Naira Gets You".
 
 ## 7. Truth and privacy
 
