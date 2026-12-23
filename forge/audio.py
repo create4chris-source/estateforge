@@ -82,7 +82,7 @@ def score(cfg, seed, total, hits, lift):
         if k == "light": s in (0, 5) and put(D, t, kick(), .42); s in (2, 6) and put(D, t, snap(), .16); put(D, t, hat(), .08)
         if k == "afro": s in (0, 3, 6) and put(D, t, kick(), .46); s in (2, 5, 7) and put(D, t, snap(), .17); put(D, t, hat(), .07 + .07 * (s % 3 == 1)); open_ and put(D, t + q / 4, hat(), .07)
         if k == "shaker": s in (0, 5) and put(D, t, kick(), .40); s == 4 and put(D, t, snap(), .20); put(D, t, hat(), .10); put(D, t + q / 4, hat(), .06)
-    ir = y.noise(1.8) * np.exp(-tt(1.8) * 3.6); wet = fftconvolve(L, filt(ir, "bandpass", (250, 5000)))[:n]; L = peak(L) + .28 * peak(wet); m = int(total * SR); mono = (peak(B) * .55 + peak(D) * .55); d = int(.011 * SR); return np.stack([(L + mono)[:m], (np.concatenate([np.zeros(d), L[:-d]]) * .9 + mono)[:m]], 1)
+    ir = y.noise(1.8) * np.exp(-tt(1.8) * 3.6); wet = fftconvolve(L, filt(ir, "bandpass", (250, 5000)))[:n]; L = peak(L) + .28 * peak(wet); m = int(round(total * SR)); mono = (peak(B) * .55 + peak(D) * .55); d = int(.011 * SR); return np.stack([(L + mono)[:m], (np.concatenate([np.zeros(d), L[:-d]]) * .9 + mono)[:m]], 1)
 
 
 def mix(film, out):

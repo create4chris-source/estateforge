@@ -79,3 +79,12 @@ def test_demo_draws_from_start_to_loop(film):
     for t in sorted(ts): f = film.frame(t); assert f.shape == (H, W, 4) and f[..., :3].std() > 3
     for q in film.gfx: assert 0 < q["t1"] - q["t0"] < 9, q                 # nothing may stay on screen after its beat
     a = film.frame(0., text=False)[..., :3].astype(int).copy(); b = film.frame(film.total - 1 / 30, text=False)[..., :3].astype(int); assert abs(a - b).mean() < 12
+
+def test_music_is_exactly_as_long_as_the_film():
+    """Any frame count: one sample too few used to stop the build."""
+    from forge import FPS
+    from forge.audio import SR, score
+    from forge.templates import build
+    T = build("thennow", "noir", 3)
+    bad = [n for n in range(600, 1350) if int(n / FPS * SR) != round(n / FPS * SR)]; assert bad
+    for n in bad[:2] + [bad[-1], 1014]: assert len(score(T["score"], 5, n / FPS, [], 12.)) == round(n / FPS * SR)

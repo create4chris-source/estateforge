@@ -46,6 +46,7 @@ Each round: look at the frames, measure the files, write down what is weak, fix 
 | Orbit and hold shots moved so slowly they looked still behind a graphic | More movement in both |
 | Titles outgrew the frame on strong zooms | Titles stop growing at a safe width |
 | Coloured numbers were hard to read over red roofs | Numbers can sit on a dark card (`panel`) |
+| The last render crashed. At some video lengths the music came out one sample short and the build stopped | Lengths are now rounded the same way everywhere, with a test for the lengths that failed |
 
 ## What is still weak
 
