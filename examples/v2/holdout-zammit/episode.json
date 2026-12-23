@@ -1,0 +1,44 @@
+{
+ "slug": "holdout-zammit", "number": 1, "template": "holdout", "look": "day", "seed": 3,
+ "voice": {"engine": "kokoro", "name": "am_michael", "speed": 1.08, "respell": {"zammit": "/zˈæmɪt/"}},
+ "angle": "Every other video repeats the 50 million offer. This one checks where the number came from.",
+ "hook_type": "myth check", "format": "investigation",
+ "opens": "hook", "rehook": "agent", "pays": "truth", "opinion": "take",
+ "cover": ["hook", "50"],
+ "images": {
+  "1": {"prompt": "Aerial view of open farmland outside Sydney, one brick house with a long green lawn and a straight drive in the middle, no other houses, clear morning", "frame": "drone height, looking down at about 35 degrees, the house in the centre"},
+  "2": {"prompt": "The same view, now with half-built timber house frames, bare brown plots and new streets on both sides of the green property", "pair_of": "1"},
+  "3": {"prompt": "The same view, now packed with rows of near-identical grey-roofed suburban houses right up to the fence of the green property", "pair_of": "1"},
+  "4": {"prompt": "The same view at dusk, street lamps and windows lit in every house around the property", "pair_of": "3"},
+  "5": {"prompt": "Lower and closer view of the brick house and its long green lawn, crowded suburb behind the fence, late afternoon sun", "frame": "drone at 15 metres, three-quarter angle"}
+ },
+ "facts": [
+  {"claim": "About 5 acres (2 hectares) in The Ponds, north-west Sydney; property records valued it around A$858,000 to A$945,000 in 2015", "sources": ["https://www.ladbible.com/news/family-refusing-50m-development-offer-says-area-is-unrecognisable-413070-20230519", "https://parade.com/news/zammit-family-the-ponds-sydney-five-acre-home-858000-listing-50-million-estimate"]},
+  {"claim": "Ray White agent Taylor Bredin said about 50 houses could fit and put the value near A$50 million", "sources": ["https://au.news.yahoo.com/sydney-family-refuse-to-sell-massive-property-043228598.html", "https://www.nzherald.co.nz/business/defiant-family-refuse-to-sell-50m-sydney-property-to-developers/QQ3EI6VQ2U5WFDYPZWQ5XBJ7RM/"]},
+  {"claim": "Reports say the family was 'reportedly' offered millions; no confirmed offer figure was found", "sources": ["https://au.news.yahoo.com/sydney-family-refuse-to-sell-massive-property-043228598.html", "https://parade.com/news/zammit-family-the-ponds-sydney-five-acre-home-858000-listing-50-million-estimate"]}
+ ],
+ "publish": {"title": "Did They Really Refuse $50 Million?", "description": "The 50 million figure for the house in The Ponds, Sydney traces back to a local agent's estimate. Amounts are Australian dollars. The pictures are illustrations.", "ai_disclosure": true},
+ "beats": [
+  {"id": "hook", "say": "Did this family really turn down 50 million dollars?", "key": ["50", "million"],
+   "shots": [{"img": 3, "at": 0, "move": "push", "focus": [0.5, 0.5]}, {"img": 3, "at": "turn", "move": "push", "z": [1.35, 1.5], "focus": [0.5, 0.42]}],
+   "show": [{"do": "solid", "text": "$50M?", "at": 0, "to": "end", "on": [0.5, 0.29], "size": 330}, {"do": "note", "text": "Illustration", "at": 0, "to": "end"}]},
+  {"id": "farm", "say": "Rewind. This part of Sydney was open farmland, with one brick house on five acres.", "key": ["farmland", "five"],
+   "shots": [{"img": 1, "at": 0, "cut": "whip", "move": "crane_up"}],
+   "show": [{"do": "place", "text": "The Ponds, Sydney", "at": 0.3, "to": "one"}, {"do": "plot", "points": [[0.25, 0.392], [0.76, 0.392], [0.965, 0.745], [0.04, 0.745]], "text": "5 ACRES", "at": "one", "to": "end", "secs": 0.9}]},
+  {"id": "grow", "say": "Then the houses came. Street after street, right up to the fence.", "key": ["houses", "fence"],
+   "shots": [{"img": 2, "at": 0.35, "cut": "rise", "move": "drift"}, {"img": 3, "at": "after", "cut": "rise", "move": "push", "z": [1.05, 1.2]}]},
+  {"id": "value", "say": "In 2015, records put the place at about 858 thousand Australian dollars.", "key": ["858"],
+   "shots": [{"img": 5, "at": 0, "cut": "scan", "move": "orbit_l"}, {"img": 5, "at": "Australian", "move": "push", "z": [1.35, 1.45], "focus": [0.5, 0.5]}],
+   "show": [{"do": "paper", "title": "PROPERTY RECORD", "rows": [["Land", "5 acres"], ["Value 2015", "A$858,000", "circle"]], "every": ["records", "858-0.35"], "at": "records-0.4", "to": "end", "y": 640}, {"do": "source", "text": "RP Data, via news reports", "at": 0.4, "to": "end"}]},
+  {"id": "agent", "say": "So where did 50 million come from? A local agent. He figured you could squeeze 50 houses in there.", "key": ["agent", "50#2"],
+   "shots": [{"img": 5, "at": 0, "move": "push", "z": [1.3, 1.5], "focus": [0.5, 0.55]}, {"img": 3, "at": "He", "cut": "push", "move": "hold", "z": [1.6, 1.7], "focus": [0.5, 0.5]}],
+   "show": [{"do": "count", "value": 50, "label": "houses would fit", "at": "50#2-0.3", "secs": 0.8, "y": 420}]},
+  {"id": "truth", "say": "That's an estimate, on the news. I looked, and I couldn't find one confirmed offer.", "key": ["estimate", "confirmed"], "reveal": true, "gap": 0.35, "hush": "start",
+   "shots": [{"img": 4, "at": 0, "cut": "push", "move": "drift"}, {"img": 4, "at": "I", "move": "push", "z": [1.3, 1.6], "focus": [0.5, 0.52]}],
+   "show": [{"do": "stamp", "text": "ESTIMATE", "at": "estimate", "to": "I-0.1", "y": 560}, {"do": "big", "text": "NO|CONFIRMED|OFFER", "hot": 0, "at": "couldn't", "to": "end", "y": 420, "size": 250}]},
+  {"id": "take", "say": "The family keeps quiet and stays put. To me, that's a better story than the number.", "key": ["quiet", "better"],
+   "shots": [{"img": 5, "at": 0, "cut": "scan", "move": "orbit_r"}, {"img": 5, "at": "To", "move": "push", "z": [1.2, 1.4], "focus": [0.45, 0.5]}]},
+  {"id": "loop", "say": "But millions of people still ask it.", "key": ["millions"],
+   "shots": [{"img": 3, "at": 0.1, "cut": "whip", "move": "pull"}]}
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "slug": "thennow-the-one", "number": 1, "template": "thennow", "look": "day", "seed": 5,
+ "voice": {"engine": "kokoro", "name": "bm_george", "lang": "gb", "speed": 1.12, "respell": {"bel": "bell"}},
+ "angle": "Most videos tour the pools. This one follows the price, and ends on the debt that the sale never covered.",
+ "hook_type": "shock number", "format": "fall of a price",
+ "opens": "hook", "rehook": "low", "pays": "sold", "opinion": "take",
+ "cover": ["hook", "billion"],
+ "images": {
+  "1": {"prompt": "A vast modern glass mansion on a hill above Los Angeles at dusk, three long terraces with warm lights, a still pool in front, stepping stones and lawn in the foreground", "frame": "wide, eye level, house in the middle third, lots of sky", "water": [0.58, 0.74]},
+  "2": {"prompt": "Inside a huge pale marble hall in a modern mansion, tall columns, one ring chandelier, two red sofas, a full-height window at the far end", "frame": "straight down the middle, low camera, long shiny floor in front"},
+  "3": {"prompt": "The same mansion at night with every light off, cold moonlight, the pool dark", "pair_of": "1", "water": [0.58, 0.74]}
+ },
+ "facts": [
+  {"claim": "Developer Nile Niami said he would ask 500 million dollars; it was listed at 295 million", "sources": ["https://en.wikipedia.org/wiki/The_One_(Los_Angeles)", "https://fortune.com/2022/03/04/", "https://abc7.com/mansion-bel-air-auction-record/11623536"]},
+  {"claim": "105,000 square feet, 21 bedrooms, 49 bathrooms, 5 pools", "sources": ["https://en.wikipedia.org/wiki/The_One_(Los_Angeles)", "https://abc7.com/mansion-bel-air-auction-record/11623536"]},
+  {"claim": "More than 165 million dollars of debt in default, then receivership", "sources": ["https://therealdeal.com/la/2021/09/09/nile-niamis-bel-air-behemoth-enters-receivership/", "https://abc7.com/mansion-bel-air-auction-record/11623536"]},
+  {"claim": "Sold at auction in March 2022 for 126 million, about 141 million with fees", "sources": ["https://abc7.com/mansion-bel-air-auction-record/11623536", "https://www.bloomberg.com/ (7 March 2022)"]}
+ ],
+ "publish": {"title": "The $500M Mansion That Sold For $126M", "description": "The One, Bel Air. Asking price, debt and auction result from ABC7, Bloomberg, Fortune and The Real Deal. The pictures are illustrations, not photos of the house.", "ai_disclosure": true},
+ "beats": [
+  {"id": "hook", "say": "This house was supposed to sell for half a billion dollars.", "key": ["half", "billion"],
+   "shots": [{"img": 1, "at": 0, "move": "push", "focus": [0.45, 0.46]}, {"img": 1, "at": "half", "move": "push", "z": [1.18, 1.26], "focus": [0.45, 0.38]}],
+   "show": [{"do": "solid", "text": "$500M", "at": 0, "to": "end", "on": [0.47, 0.2], "size": 320, "z": 0.02}, {"do": "note", "text": "Illustration", "at": 0, "to": "end"}]},
+  {"id": "size", "say": "21 bedrooms. 49 bathrooms. Five pools. One hill in Bel Air.", "key": ["21", "49", "Five"],
+   "shots": [{"img": 2, "at": 0, "cut": "shade", "move": "dolly"}, {"img": 2, "at": "Five", "move": "drift", "z": [1.5, 1.55], "focus": [0.5, 0.42]}, {"img": 1, "at": "One", "cut": "push", "move": "orbit_l"}],
+   "show": [{"do": "casefile", "title": "The One", "rows": ["21 bedrooms", "49 bathrooms", "5 pools"], "every": ["21", "49", "Five"], "at": 0, "to": "One"}, {"do": "place", "text": "Bel Air, Los Angeles", "at": "One", "to": "end"}]},
+  {"id": "debt", "say": "But it was built on borrowed money, and the developer stopped paying.", "key": ["borrowed", "stopped"],
+   "shots": [{"img": 2, "at": 0, "cut": "shade", "move": "push", "z": [1.2, 1.4]}, {"img": 3, "at": "stopped-0.25", "cut": "burn", "move": "drift"}],
+   "show": [{"do": "count", "value": 165, "prefix": "$", "suffix": "M+", "label": "in unpaid loans", "at": "borrowed", "to": "end", "secs": 0.9, "y": 470}, {"do": "source", "text": "The Real Deal, 2021", "at": "borrowed", "to": "end"}]},
+  {"id": "low", "say": "So how low do you think it went?", "key": ["low"],
+   "shots": [{"img": 3, "at": 0, "move": "push", "z": [1.3, 1.5], "focus": [0.4, 0.45], "fx": {"torch": {"path": [[0.2, 0.55], [0.75, 0.45]], "r": 380}, "dark": 0.34}}]},
+  {"id": "fall", "say": "He wanted 500 million. They listed it at 295. The auction ended at 126.", "key": ["500", "295", "126"], "reveal": true,
+   "shots": [{"img": 3, "at": 0, "move": "orbit_l", "z": [1.15, 1.2]}, {"img": 3, "at": "295-0.2", "move": "push", "z": [1.5, 1.6], "focus": [0.3, 0.45]}, {"img": 3, "at": "126-0.2", "move": "push", "z": [1.1, 1.35], "focus": [0.6, 0.5], "fx": {"rain": 0.8}}],
+   "show": [{"do": "valueline", "points": [["2015", 500], ["listed", 295], ["sold 2022", 126]], "prefix": "$", "suffix": "M", "every": ["start", "295", "126"], "at": 0, "to": "end"}, {"do": "source", "text": "ABC7, Bloomberg, March 2022", "at": 0.3, "to": "end"}]},
+  {"id": "sold", "say": "That didn't even cover the debt.", "key": ["debt"],
+   "shots": [{"img": 1, "at": 0, "cut": "power", "move": "pull"}],
+   "show": [{"do": "stamp", "text": "SOLD", "at": 0.15, "to": "end", "y": 620}]},
+  {"id": "take", "say": "My rule after this one? A price is just a wish until somebody pays it.", "key": ["wish", "pays"],
+   "shots": [{"img": 1, "at": 0, "move": "drift", "z": [1.6, 1.7], "focus": [0.3, 0.6]}, {"img": 2, "at": "wish-0.3", "cut": "light", "move": "hold", "z": [1.4, 1.5], "focus": [0.5, 0.38]}, {"img": 2, "at": "somebody", "move": "push", "z": [1.7, 1.95], "focus": [0.5, 0.56]}]},
+  {"id": "loop", "gap": 0.2, "say": "So next time you see a crazy listing, remember.", "key": ["crazy"],
+   "shots": [{"img": 1, "at": "crazy", "cut": "shade", "move": "pull"}]}
+ ]
+}

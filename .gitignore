@@ -19,3 +19,11 @@ audio/
 images/
 words.json
 captions.ass
+voice/
+history.json
+.depth/
+
+!forge/sfx/*.wav
+!docs/*.jpg
+!examples/v2/*/images/
+!examples/v2/*/images/*.jpg

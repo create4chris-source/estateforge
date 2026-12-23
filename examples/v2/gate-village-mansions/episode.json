@@ -1,0 +1,46 @@
+{
+ "slug": "gate-village-mansions", "number": 1, "template": "gate", "look": "golden", "seed": 11,
+ "voice": {"engine": "kokoro", "name": "am_fenrir", "speed": 1.0, "gap": 0.22, "respell": {"igbo": "/ˈiboʊ/"}},
+ "angle": "Everyone films these mansions from outside. This one asks why a smart person builds a house that stands empty, and answers it.",
+ "hook_type": "question", "format": "why",
+ "opens": "hook", "rehook": "bad", "pays": "answer", "opinion": "key",
+ "cover": ["hook", "mansion+0.5"],
+ "images": {
+  "1": {"prompt": "A white two-storey village mansion in south-east Nigeria, columns and a triangular pediment, red roof, black iron gate shut across the front, red laterite forecourt, late afternoon", "frame": "straight on, eye level, the gate fills the middle third"},
+  "2": {"prompt": "The gate is now open at night, every window lit, small string lights along the roof edge and between the gate pillars, two parked cars in the compound", "pair_of": "3"},
+  "3": {"prompt": "The same mansion at night with every light off, gate shut, thin mist", "pair_of": "1"},
+  "4": {"prompt": "Close view up at the entrance porch of the mansion: tall white columns, balcony, carved wooden double door, clay tiles", "frame": "low angle"}
+ },
+ "facts": [
+  {"claim": "Many large houses in the South East are largely unoccupied; owners live abroad or in big cities and return mainly for Christmas and Easter", "sources": ["https://businessday.ng/pro/article/south-east-region-where-empty-mansions-mock-national-deficit/", "https://thisday.com.ng/how-rural-urban-migration-leaves-many-big-mansions-empty-in-southeast-communities/", "https://www.housingtvafrica.com/?p=27028"]},
+  {"claim": "The village house is about status, identity and a reason to come home", "sources": ["https://propertyaccess.ng/igbo-village-mansions-christmas-homecomings/", "https://stevenndukwu.net/"]}
+ ],
+ "worked_out": ["52 weeks in a year"],
+ "publish": {"title": "Why Nigerian Village Mansions Stand Empty", "description": "Reporting by BusinessDay and ThisDay describes big homes across the South East that stay empty most of the year. Some owners now stay away because of insecurity too. The house shown is an illustration, not a real address.", "ai_disclosure": true},
+ "beats": [
+  {"id": "hook", "say": "Why build a mansion you only sleep in at Christmas?", "key": ["mansion", "Christmas"],
+   "shots": [{"img": 1, "at": 0, "move": "push", "focus": [0.5, 0.5], "z": [1.05, 1.3]}],
+   "show": [{"do": "solid", "text": "EMPTY", "at": 0, "to": "Christmas+0.1", "on": [0.5, 0.25], "size": 310, "z": 0.02}]},
+  {"id": "drive", "say": "Drive through villages in Nigeria's South East and you'll pass plenty of them.", "key": ["plenty"],
+   "shots": [{"img": 4, "at": 0, "cut": "whip", "move": "crane_up"}, {"img": 4, "at": "you'll", "move": "push", "z": [1.4, 1.5], "focus": [0.5, 0.6]}],
+   "show": [{"do": "place", "text": "South East Nigeria", "at": 0.2, "to": "end"}]},
+  {"id": "nobody", "say": "Big gates. Nobody home.", "key": ["Nobody"],
+   "shots": [{"img": 1, "at": 0, "move": "hold", "z": [1.5, 1.58], "focus": [0.5, 0.56]}, {"img": 3, "at": "Nobody-0.1", "cut": "power", "move": "push"}]},
+  {"id": "weeks", "say": "There are 52 weeks in a year. BusinessDay says the owners mostly come back for two short visits, Christmas and Easter.", "key": ["52", "Christmas", "Easter"],
+   "shots": [{"img": 3, "at": 0, "move": "drift", "z": [1.2, 1.25]}, {"img": 3, "at": "BusinessDay", "move": "orbit_l", "z": [1.45, 1.55], "focus": [0.5, 0.6]}, {"img": 3, "at": "back", "move": "pull", "z": [1.3, 1.08], "focus": [0.5, 0.5]}],
+   "show": [{"do": "weeks", "on": [52, 15], "every": ["Christmas", "Easter"], "text": "2 VISITS A YEAR", "at": 0.1, "to": "end", "secs": 2.2, "y": 420}, {"do": "source", "text": "BusinessDay, October 2025", "at": "BusinessDay", "to": "end"}]},
+  {"id": "bad", "say": "So as an investment, it's terrible. Unless rent was never the point.", "key": ["terrible", "rent"],
+   "shots": [{"img": 4, "at": 0, "cut": "weave", "move": "orbit_r"}, {"img": 4, "at": "Unless", "move": "push", "z": [1.35, 1.5], "focus": [0.5, 0.62]}],
+   "show": [{"do": "stamp", "text": "BAD DEAL", "at": "terrible", "to": "Unless-0.1", "y": 470}]},
+  {"id": "answer", "say": "For many Igbo families, that house says two things. I made it. And I still belong here.", "key": ["made", "belong"], "reveal": true,
+   "shots": [{"img": 1, "at": 0, "cut": "push", "move": "crane_down"}, {"img": 1, "at": "I", "move": "hold", "z": [1.45, 1.55], "focus": [0.5, 0.42]}, {"img": 1, "at": "And", "move": "push", "z": [1.2, 1.4], "focus": [0.5, 0.58]}],
+   "show": [{"do": "cloth", "text": "I MADE IT", "at": "I", "to": "And-0.05", "y": 470}, {"do": "cloth", "text": "I STILL BELONG", "at": "And", "to": "end", "y": 470}]},
+  {"id": "december", "say": "Then December comes, and every light goes on.", "key": ["December", "light"],
+   "shots": [{"img": 3, "at": 0, "cut": "whip", "move": "hold"}, {"img": 2, "at": "light-0.1", "cut": "power", "move": "push", "fx": {"embers": 0.35}}]},
+  {"id": "key", "say": "I'd call it the most expensive family reunion on earth.", "key": ["expensive", "reunion"],
+   "shots": [{"img": 2, "at": 0, "move": "push", "z": [1.15, 1.25], "focus": [0.5, 0.5]}, {"img": 2, "at": "family", "move": "push", "z": [1.6, 1.8], "focus": [0.5, 0.56]}],
+   "show": [{"do": "tag", "text": "used twice a year", "point": [0.5, 0.58], "move": [210, -330], "at": "family", "to": "end"}]},
+  {"id": "loop", "say": "Then January comes, the gate shuts, and somebody asks again.", "key": ["January"],
+   "shots": [{"img": 1, "at": "gate-0.35", "cut": "shut", "move": "pull"}]}
+ ]
+}

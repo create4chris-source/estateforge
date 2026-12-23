@@ -1,106 +1,63 @@
 ---
 name: estateforge
-description: Make a premium faceless real estate Short (YouTube Shorts, Reels, TikTok) from realistic images, in the Noir or Golden Hour template. Use when the user names a real estate niche, house, price, city or owner and wants a video, or says "EstateForge", "noir template", "golden hour template", "they refused to sell", "same money different city", "the mansion nobody wants", "big man houses" or "what your naira gets you".
+description: Make a faceless real estate Short or Reel (YouTube Shorts, Facebook Reels, TikTok) from AI images or photos, with a moving 3D camera, animated graphics, bouncing captions, sound and narration. Five templates, one per niche, plus the classic Noir and Golden Hour looks. Use when the user names a real estate niche, house, price, city or owner and wants a video, or says "EstateForge", "they refused to sell", "same money different city", "the mansion nobody wants", "big man houses", "what your naira gets you", "noir template" or "golden hour template".
 ---
 
 # EstateForge
 
-The user gives one line: a niche, a template and a topic. You do everything except generate the images.
+The user gives one line: a niche and a topic. You do everything except generate the images.
 
-Example: `Golden Hour, The Mansion Nobody Wants, the $500 million house`
+Example: `What Your Naira Gets You, 50 million naira of land in Lagos`
 
-The repository is at `~/Claude-Skills-Pack/estateforge` unless the user says otherwise. Read `channel/ESTATE_BIBLE.md` there before you start. Put episodes in `~/Downloads/real estate/<slug>/`.
+The repository is at `~/Claude-Skills-Pack/estateforge`. In a cloud session, clone it from GitHub. Run every command from the repository folder. Read `channel/ESTATE_BIBLE.md` before the first episode of a session, and `references/episode-json.md` (next to this file) before you write a plan.
 
-## Fill the gaps yourself
+## Pick the template by niche
 
-- **No topic:** offer 3 checked ideas for the niche, and say which one you would make.
-- **No template:** choose the one the last episode did not use, and say so.
-- **No niche:** choose the niche that fits the topic.
-- **No voice:** use the narrator the user chose last. If there is none, use `Narrator - Nicole`.
+| Niche | `template` | What only this template has |
+|---|---|---|
+| They Refused to Sell | `holdout` | Survey tape round the plot, typed documents with a red pen, rubber stamps, a suburb that grows out of the ground |
+| Same Money, Different City | `doorway` | A door that swings into the next home, split-flap city board, a turning globe, floor area drawn to scale |
+| The Mansion Nobody Wants | `thennow` | A price line that falls, a case file, good years that burn away, torchlight in dark rooms |
+| Big Man Houses | `gate` | Gates that open and shut, 52 windows for the weeks of a year, woven cloth bands, lights coming on |
+| What Your Naira Gets You | `receipt` | A till receipt that prints the bill, price towers, land drawn to scale with cars parked on it |
+
+`look` changes the light and weather: `day`, `golden`, `noir`, `harmattan`, `clean`. If the user asks for the old Noir or Golden Hour template by name, use `references/classic.md`.
+
+If there is no topic, offer 3 checked ideas and say which one you would make. If there is no niche, choose the one that fits.
 
 ## Step 1: plan, then stop for the images
 
-1. Research the story. Each main claim needs 2 sources. Cut or soften anything disputed.
-2. Write a 14 to 35 second script. The hook line is the strongest fact, not an introduction. The last line runs back into the first.
-3. Write 4 to 8 Gemini prompts with the niche recipe below. Save the script, facts and prompts as `PROMPTS.md` in the episode folder.
-4. Give the user the prompts in the chat and the folder path. Stop until they say the images are ready.
+1. Research. Every main claim needs 2 different sites. When sources disagree, that disagreement is often the best angle.
+2. Find what is new. Search for existing videos on the story. Write `angle`: one sentence on what this video adds. If you cannot, change the topic.
+3. Write 60 to 100 spoken words: a hook of 12 words or fewer, an open question, a second question near the middle, the answer after the halfway point, your own view, and a last line that runs back into the hook. Clean the script with the user's humanizer skill if there is one.
+4. Write `examples/v2/<slug>/episode.json` (or any episode folder). Copy the closest demo in `examples/v2/` and change everything: beats, shots, cuts, graphics, `seed`, `look`.
+5. `python -m forge guard <folder>`. Fix every BLOCK and FIX, or tell the user why one stays.
+6. `python -m forge prompts <folder>`. Give the user the prompts in the chat, in order, with the edits marked. Say where to save the images. **Stop here.**
 
 ## Step 2: build without asking again
 
-1. Copy the images to `images/01.jpg`, `02.jpg` and so on. Look at every image. Ask for a new one only if it would spoil the video.
-2. Write `episode.py`, starting from `examples/ep01-she-said-no/episode.py`. Look at each photo at full size to place `subject`, `sky`, `road`, `sway`, `sun` and `lamp`.
-3. Run `voice`, `prep` and `stills <template>`. Look at the stills and fix covered type, bad masks and cropped letters.
-4. Run `build <template>`. Check the frames, the loudness (-14 LUFS) and the speech.
-5. Send the video with a title, a description with sources, 3 hashtags, a pinned question, and the "AI use" answer.
+1. Look at every image at full size. Ask for a new one only if walls bend, writing appears, or a locked pair moved.
+2. `python -m forge look <folder>` puts a grid over the images. Read `focus`, `on`, `points` and torch paths off it.
+3. `python -m forge voice <folder>`, then `python -m forge stills <folder>`. Open `work/stills.jpg` and look at every frame: covered faces of buildings, type hidden behind things, two graphics on top of each other, captions over graphics, dull stretches. Fix and repeat.
+4. Run `guard` again. With the voice made, it also finds stretches where nothing new happens for more than 3.2 seconds.
+5. `python -m forge build <folder>`, then `python -m forge qa <folder>`. Open `work/qa.jpg`.
+6. Send the video, the cover, a title of 50 characters or fewer, a description with the sources, 3 hashtags, one honest question to pin, and the AI label answer. Say that you cannot hear the voice, and name the words the user should listen for.
+7. When the user has published it, run `python -m forge guard <folder> --record`. The next episode is compared with it.
 
-## The two templates are separate
+## What keeps people watching
 
-One video uses one template from start to finish. Never mix them.
-
-| | Noir | Golden Hour |
-|---|---|---|
-| World | Night, rain, fog, lightning, headlights, a lit window | Sunset, sunbeams, pollen, lens flare, light leaks |
-| 3D type | Gold, slams in | Pearl, rises from behind the roof |
-| Captions | Bold capitals that punch | Italic serif that floats up |
-| Music | Heartbeat and dark piano | Warm piano and plucked strings |
-
-## Niche recipes
-
-Any niche works in either template.
-
-| Niche | Images | 3D type | Signature moment |
-|---|---|---|---|
-| **They Refused to Sell** | House on its street; hands or a door; same view while it is being built around; same view finished | The offer, then `NO` | The locked cut: the house stays and the street changes |
-| **Same Money, Different City** | One home per city, same front-door framing, with a clear sky above each | The budget, the same size in every city | The price stays still while the house behind it changes |
-| **The Mansion Nobody Wants** | Mansion at its best; best room; same room dark and empty; same mansion at night | The asking price, then the sale price | The price falls |
-| **Big Man Houses** | Village or estate road; the gate; the mansion; one detail inside | The reported cost, in naira | The gate opens on the mansion |
-| **What Your Naira Gets You** | One home per area, same framing, real Nigerian streets | The budget, in naira | The best home comes last |
-
-## Camera and transitions
-
-The transition follows the mood of the line being spoken.
-
-| `link` | When | Noir | Golden Hour |
-|---|---|---|---|
-| `soft` (default) | Quiet, sad or calm lines | Fog or a passing shadow | Sunlight or a lens melt |
-| `fast` | The story speeds up: a big number, a shock. Once or twice in a video | One forward push | One forward push |
-| `rise` | Locked pair: something is built or appears | It grows out of the ground in dust | The same, in warm dust |
-| `time` | Locked pair: hours or years pass | Slow dissolve through the dark | Slow dissolve through warm light |
-| `gate` | Locked pair: closed gates, then open gates | The gates swing open | The same |
-
-- The camera always glides forward, at about 4 percent per second, with `curve="lin"`. Never alternate in and out.
-- Allow one pull-back in a video, and only for the reveal (`curve="late"`).
-- Two framings of the same photo join as one camera move. Make the second framing tighter than the first.
-- Give each shot 1.5 to 3 seconds. Let the voice breathe: 0.45 to 0.7 seconds between lines.
-- Key words lift the light. They never jolt the camera.
-
-## Countdowns (top 3, top 5)
-
-Start from `examples/ep03-nigeria-top-3/episode.py`.
-
-- The rank number stands behind each house as 3D type. The price replaces it.
-- Give each house three shots: outside with the number, one luxury detail, then outside with the price (`link="fast"`).
-- Save the gates for number one. Ask for the open gates first, then an edit with the gates closed.
-- Use `to` on a 3D type to swap it for the next one, for example `$700M` to `₦700M`.
-- The ranking uses reported prices. Say "reported", and label the images "AI recreation".
-
-## Houses at night in Noir
-
-- `keep` = outlines that are never sky. White houses under a white sky need it.
-- `lights` = `windows`, `lamps`, `mirror` (row where water or wet ground starts) and `dim` (darkens pale ground). It switches the house on.
-- `lift` below 1 brightens a dark interior.
-
-## Keep them watching
-
-- Frame 0 shows the 3D price or word. Never open on a plain photo.
-- Something happens at least every 1.5 seconds: a transition, a key word, a counter, a tag, lightning, headlights or a light sweep on the type. Use events inside the shot, not more cuts.
-- Choose 3 to 5 `KEY` words: numbers and turning points only.
-- Use at most one counter and two `TAGS`. More looks cheap.
-- Finish on a slow `dive` towards a window or a door.
+- Frame 0 already shows a 3D price or word and a moving picture. It is also what people see in the feed.
+- Something new lands at least every 3 seconds, and it lands on the word being spoken. Use anchors (`"at": "Dubai"`), not guessed seconds.
+- Mix the scale: wide, then a detail, then a graphic. Two shots of one photo should differ by at least 25% in zoom.
+- Graphics carry a fact. If a graphic only decorates, remove it.
+- One hush just before the answer (`"reveal": true, "hush": "start"`).
+- 3 or 4 key words a beat at most: numbers and turning points.
 
 ## Never
 
 - A progress bar.
-- Cartoon, illustration or drawn graphics in place of a photo.
-- Invented prices, quotes or offers.
-- Music, photos or footage without a commercial licence.
+- The same script with the names changed. Both platforms refuse this, and `guard` compares each script with the earlier ones.
+- Invented prices, quotes, offers or owners' feelings. Write "reported" when it is only reported.
+- A real address or a private person as the target. Show the story, and label the pictures as illustrations.
+- Engagement bait ("comment yes"), investment promises, or a goodbye at the end.
+- A promise that a video will be monetized. Reviewers at YouTube and Meta decide, and they look at the whole channel.

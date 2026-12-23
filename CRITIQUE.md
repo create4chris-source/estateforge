@@ -1,0 +1,35 @@
+# Three rounds of critique
+
+Each round: look at the frames, measure the files, write down what is weak, fix it, run the tests again. The test pictures are 3D stand-ins, because Gemini cannot be reached from the build machine.
+
+## Round 1: contact sheets of all five templates
+
+| Weakness found | Fix |
+|---|---|
+| A counter never left the screen and sat under every later graphic. One setting (`to`) meant both "count to" and "leave at" | Counters now use `value`, the globe uses `origin` and `city` |
+| The 3D title was buried: behind rooftops in the aerial shots, inside the ceiling in the rooms | Type picks its own depth, so at most a tenth of it can be covered |
+| Rubber stamps were unreadable on pale walls | Stamps now land as a paper label with worn ink |
+| The red pen circle vanished at the end of its stroke | The stroke stops before a full turn |
+| The till receipt printed its last line first, and fell through the captions when it left | It unrolls from the top and leaves upwards |
+| Panels were see-through and looked muddy over busy pictures | Darker panels, moved up so the room stays visible |
+| The "gate shuts" line showed a gate opening | New `shut` transition |
+| 6.8 seconds with only one graphic on screen | Two more framings, and the two lit windows now wait for the words "Christmas" and "Easter" |
+| The word timing failed on 2 of 8 lines when the last word was short | The aligner accepts a missing last word and fills it in. Now exact on every line of every demo |
+| Script: one demo ran 43 seconds | Cut from 106 words to 86 |
+| Script: "half of that is land, half is the naira" was a number nobody had checked | Rewritten without the invented split |
+| Music was 23 dB under the voice, close to silent | Raised to about 19 dB under |
+
+## Round 2: first full video, then every template with its final pictures
+
+| Weakness found | Fix |
+|---|---|
+| Captions jumped sideways each time a new word landed | The words already on screen stay centred and slide over |
+| Captions were hard to read on pale floors and water | A soft shade sits behind the caption line on every picture, and the gold is brighter |
+| The price chart held one still picture for 8 seconds | Three framings, each one tied to a price |
+| The "$1M" title was still sliced by the ceiling, because a ceiling gets nearer towards the top of the frame | Depth is now checked strip by strip through the letters |
+| Camera pushes carried titles off the top or side | Titles stop at a safe margin, in every template |
+| A floor plan bounced out of its panel | The bounce is limited to the panel |
+| Receipt rows printed below the paper before it had unrolled | Text is clipped to the paper, and the total now lands on the word "85" |
+| The hook caption was already fading out on frame 0 when the first words were short | The first caption holds until its real end |
+| The engine refused to plan an episode that had no voice yet if one estimated shot was slightly short | It only stops the build on real voice timings. Found by a new test that draws every demo from start to loop |
+| 87 MB for 33 seconds | Lower bitrate limit |

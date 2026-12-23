@@ -1,0 +1,47 @@
+{
+ "slug": "doorway-million", "number": 1, "template": "doorway", "look": "clean", "seed": 8,
+ "voice": {"engine": "kokoro", "name": "am_puck", "speed": 1.02, "gap": 0.2, "respell": {"hong": "/hˈɔŋ/", "kong": "/kˈɔŋ/", "bengaluru": "/bˌɛŋɡəlˈʊɹu/"}},
+ "angle": "Others show four pretty rooms. This one keeps the floor drawn to scale, so you see the money stretch.",
+ "hook_type": "question", "format": "comparison",
+ "opens": "hook", "rehook": "tease", "pays": "india", "opinion": "take",
+ "cover": ["hook", "Monaco"],
+ "images": {
+  "1": {"prompt": "A tiny luxury studio in Monaco, about 3 by 5 metres: single bed, small sink, one window with a view of the harbour", "frame": "seen from the doorway, whole room visible, wide lens"},
+  "2": {"prompt": "A small Hong Kong flat, about 4 by 6 metres: sofa bed, small table, chair, window with towers outside", "frame": "seen from the doorway, whole room visible, wide lens"},
+  "3": {"prompt": "A Dubai one-bedroom apartment living room, about 6 by 10 metres, pale stone floor, full-height glass, city beyond", "frame": "seen from the doorway, whole room visible, wide lens"},
+  "4": {"prompt": "A very large Bengaluru home, about 14 by 25 metres of open living space, warm wood ceiling, garden through folding doors", "frame": "seen from the doorway, whole room visible, wide lens"}
+ },
+ "facts": [
+  {"claim": "US$1 million of prime property buys 16 sq m in Monaco, 23 in Hong Kong and 357 in Bengaluru", "sources": ["https://aprea.asia/wp-content/uploads/2026/04/USD-1mn-can-buy-96-sq-m-in-Mumbai-205-sq-m-in-Delhi-and-357-sq-m-in-Bengaluru-Knight-Frank-Wealth-Report-2026-PIRI.pdf", "https://www.cnbc.com/2026/04/23/luxury-real-estate.html"]},
+  {"claim": "About 62 sq m in Dubai", "sources": ["https://uae-prop.com/insights/knight-frank-wealth-report-2026-dubai-in-the-world-s-top-5-cities-by/", "https://www.knightfrank.ie/wp-content/uploads/2026/04/The-Wealth-Report-2026_Final-Web-Spreads-2042026.pdf"]}
+ ],
+ "worked_out": ["357 / 16 = 22.3 Monaco rooms"],
+ "publish": {"title": "What $1 Million Buys In 4 Cities", "description": "Prime property, US$1 million, from Knight Frank's Wealth Report 2026. Ordinary streets in the same cities cost less. Rooms are illustrations drawn to the right size.", "ai_disclosure": true},
+ "beats": [
+  {"id": "hook", "say": "How much Monaco does one million dollars buy?", "key": ["Monaco", "million"],
+   "shots": [{"img": 1, "at": 0, "move": "push"}],
+   "show": [{"do": "solid", "text": "$1M", "at": 0, "to": "end", "on": [0.5, 0.27], "size": 400}]},
+  {"id": "monaco", "say": "16 square metres. That's a bed, a sink and an argument.", "key": ["16", "argument"],
+   "shots": [{"img": 1, "at": 0, "move": "hold", "z": [1.35, 1.42]}, {"img": 1, "at": "That's", "move": "orbit_l"}],
+   "show": [{"do": "area", "m2": 16, "max": 62, "things": "bed", "text": "Monaco", "at": 0, "to": "end"}, {"do": "source", "text": "Knight Frank Wealth Report 2026", "at": 0.4, "to": "end"}]},
+  {"id": "hk", "say": "Same money in Hong Kong? 23. Now the bed gets a chair.", "key": ["Hong", "23"],
+   "shots": [{"img": 2, "at": 0, "cut": "door", "move": "push"}],
+   "show": [{"do": "board", "rows": ["HONG KONG"], "at": 0.25, "to": "23-0.15", "y": 330}, {"do": "area", "m2": 23, "before": [16], "max": 62, "things": "bed", "text": "Hong Kong", "at": "23-0.1", "to": "end"}]},
+  {"id": "dubai", "say": "Dubai gives you 62. A real one-bedroom flat, with space to walk.", "key": ["Dubai", "62"],
+   "shots": [{"img": 3, "at": 0, "cut": "door", "move": "push"}, {"img": 3, "at": "with", "move": "orbit_r", "z": [1.2, 1.25]}],
+   "show": [{"do": "area", "m2": 62, "before": [16, 23], "max": 62, "things": "bed", "text": "Dubai", "at": "62-0.1", "to": "with"}]},
+  {"id": "tease", "say": "But I didn't expect what's behind the last door.", "key": ["last", "door"],
+   "shots": [{"img": 3, "at": 0, "move": "dive_in", "z": [1.2, 1.5]}],
+   "show": [{"do": "globe", "origin": [25.2, 55.3], "city": [12.97, 77.6], "country": "356", "zoom": 1.7, "at": "expect", "to": "end", "secs": 1.2, "y": 600}]},
+  {"id": "india", "say": "Bengaluru, India. 357 square metres.", "key": ["Bengaluru", "357"], "reveal": true, "gap": 0.35, "hush": "start",
+   "shots": [{"img": 4, "at": 0.1, "cut": "door", "move": "dolly"}],
+   "show": [{"do": "area", "m2": 357, "before": [16, 23, 62], "text": "Bengaluru", "at": "357-0.1", "to": "end"}]},
+  {"id": "times", "say": "You could fit 22 of those Monaco flats in here.", "key": ["22"],
+   "shots": [{"img": 4, "at": 0, "move": "orbit_l"}],
+   "show": [{"do": "count", "value": 22, "suffix": "x", "label": "Monaco flats", "at": 0.3, "secs": 0.8, "y": 560}]},
+  {"id": "take", "say": "These are luxury prices, so a normal street costs less. But I know which door I'd pick.", "key": ["luxury", "door"],
+   "shots": [{"img": 4, "at": 0, "move": "push", "z": [1.2, 1.4], "focus": [0.5, 0.45]}, {"img": 4, "at": "But", "move": "hold", "z": [1.05, 1.1]}]},
+  {"id": "loop", "say": "Unless you really need that sea view.", "key": ["sea"],
+   "shots": [{"img": 1, "at": 0.1, "cut": "flaps", "move": "pull"}]}
+ ]
+}

@@ -1,0 +1,9 @@
+numpy
+scipy
+numba
+Pillow
+soundfile
+skia-python>=138
+onnxruntime
+pocketsphinx
+pytest

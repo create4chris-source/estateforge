@@ -1,96 +1,106 @@
-# ESTATE BIBLE: Luxury Real Estate Shorts
+# ESTATE BIBLE: real estate Shorts
 
-Permanent rules for every episode. An episode prompt adds only the story.
+Permanent rules for every episode. An episode adds only the story.
 
 ## 1. The look
 
-A premium Short made from realistic images, with effects, light and type that live inside the photo.
+A short film made from realistic images, with camera movement, effects, animated graphics, type and sound that belong to the story.
 
-- Realistic images carry every shot. **No drawings, no illustration, no cartoon and no flat graphics in place of a photo.**
+- Every shot is a realistic image. Animated graphics sit on top of it and carry a fact: a price, a size, a date, a document. No cartoon people and no drawn house in place of a photo.
 - **No progress bar, timer line or bar of any kind that shows how far the video has played.**
-- There are two templates, Noir and Golden Hour. **They are separate. One video uses one template from start to finish.**
-- Both templates work for all five niches. `skills/estateforge/SKILL.md` has the recipe for each niche.
-- Something changes on screen at least every 1.5 seconds.
-- **Transitions follow the mood.** Soft lines get soft transitions, and fast ones are only for moments when the story speeds up. The camera glides in one direction and never pumps in and out.
-- 3D type behind the house is one price or one short word. Use it two or three times at most, or once per rank and price in a countdown.
+- One niche, one template: `holdout`, `doorway`, `thennow`, `gate`, `receipt`. The classic Noir and Golden Hour templates stay in `engine/`.
+- One video uses one template from start to finish.
+- Something new lands at least every 3 seconds, on the word being spoken. The picture never stands still.
+- Transitions belong to the story. A door opens onto the next home, a receipt tears, a gate shuts. Plain fast cuts are for moments when the story speeds up.
 
-## 2. The special part: the locked camera
+## 2. The locked camera
 
-Two or more images share exactly the same camera position. The video cuts between them, and the viewer sees only the thing that changed. Each template uses the locked camera in its own way.
+Two images share exactly the same camera position, and only one thing changed between them. It is the strongest picture trick in this niche, and very few channels do it well.
 
-| Template | Locked camera | Story shape | Use it for |
-|---|---|---|---|
-| **A. The Holdout** | Same house, same spot, years apart. The street changes and the house does not. | Walled-in house, back to the start, the offer, the refusal, the building, the twist | They Refused to Sell |
-| **B. The Doorway** | Same front-door framing in every city. Each door opens into the next home. | One budget, 3 to 5 homes, the biggest surprise last | Same Money Different City, What Your Naira Gets You |
-| **C. Then and Now** | Same room, first in its glory, then as it is today. | The best feature, the tour, the price, then what went wrong | The Mansion Nobody Wants, Big Man Houses |
+Generate the first image. Upload it back to Gemini and ask for one change, with the camera, lens and framing kept. `python -m forge prompts` writes these edit prompts for you. On screen, `rise` grows the change out of the ground and `power` switches the lights on or off.
 
-How to get a locked pair in Gemini: generate the first image, upload it back, and ask for the same photo with one change. The prompt says: "Keep the exact same camera position, lens, framing and house. Change only ...".
+## 3. Finding a story worth making
 
-## 3. Workflow
+These five niches already have videos with millions of views, so the topic is proven and the plain version of each story is taken. Copying it fails twice: viewers have seen it, and YouTube and Meta both refuse retellings that add nothing.
 
-### Phase 1: Plan, then STOP
-1. Offer 2 or 3 angles and wait for a choice.
-2. Fact table: claim, number, sources, and Solid / Reported / Disputed. Cut or soften disputed claims.
-3. Script, one line per beat.
-4. 9 to 12 numbered Gemini prompts, each in its own code block. Mark the locked pairs.
-5. Name the image folder and wait for "images ready".
+Before writing, answer one question: what will this video show that the others do not? Good answers so far:
 
-### Phase 2: Check the images
-- Look at every image. Ask for a new one if it is landscape, under 1080 px wide, has text or a watermark, or looks drawn.
-- Compare each locked pair. If the house or the framing moved, ask for a new one.
-- Never fill a gap with a placeholder or a drawing.
+- **Check the famous number.** The Sydney family's "50 million dollar offer" goes back to an agent's estimate. We found no confirmed offer.
+- **Do the sum nobody did.** 50 million naira in Lekki Phase 1 bought 118 square metres in 2022 and buys 33 now.
+- **Draw it to scale.** A 16 square metre flat drawn next to a 357 square metre one.
+- **Follow the debt, not the pool.** What The One owed matters more than its bathrooms.
+- **Ask why.** Why build a mansion you only sleep in at Christmas?
 
-### Phase 3: Voice
-- Use the Voicebox narrator in the episode prompt. If Voicebox is down, ask the user to open it.
-- Generate one beat per call. Master to -16 LUFS. Get word timings with faster-whisper.
+## 4. The script
 
-### Phase 4: Build
-Write `episode.py` in the episode folder, starting from `examples/ep01-she-said-no/episode.py`. Run `engine/estate.py` with `voice`, `prep`, `stills noir` (or `golden`) and then `build noir` (or `golden`). Look at the stills before you build.
-- Slow push-in with a light handheld drift. No frame stays still for more than 2 seconds.
-- Outline the house in `subject`, so the background moves separately and type can stand behind it.
-- Move from a wide view to a detail inside the same photo as one camera move.
-- Locked pairs use `rise` when something is built, `time` when time passes, and `gate` when closed gates open.
-- Light film grain. No neon.
-- Real sound under every shot: traffic, birds, a door, footsteps, construction, wind, room tone.
+60 to 100 spoken words, about 22 to 38 seconds.
 
-### Phase 5: Check
-- Look at frames from the start, each beat and the last second.
-- 1080x1920, 30 fps, 35 to 50 seconds, -14 LUFS (+-1), true peak -1 dBTP or lower.
-- No progress bar. The last line runs into the first line.
+| Part | Job |
+|---|---|
+| Hook, 12 words or fewer | The question or the strongest fact. No greeting |
+| Setup | Where, when, who. One line |
+| Build | Two or three facts, each with its own picture or graphic |
+| Second question, near the middle | A new reason to stay |
+| Answer, after the halfway point | One short hush, then the reveal |
+| Your view | A joke, an opinion or a rule you learned |
+| Last line | Runs straight back into the hook, so the replay feels like the same sentence |
 
-### Phase 6: Package
-Title (50 characters or less), description with the sources, 3 hashtags, pinned question, cover frame, and the "AI use" answer.
+Write the way people talk. One idea per sentence, 20 words at most. Name the source out loud once if it helps the story.
 
-## 4. Images
+## 5. What we know about keeping viewers, and how sure we are
 
-- **Real photos:** use your own photos, or photos with a licence that allows commercial use. Keep the credit. Listing photos, Google images and other creators' videos are not free to use.
-- **Gemini images of a real house or event:** these are recreations. Put `RECREATION` in small text on the first one, and select Yes under "AI use" when you upload.
+| Claim | How sure |
+|---|---|
+| YouTube counts how many people choose to watch and how much of it they watch | Certain, YouTube says so |
+| The first 3 seconds decide most of it | Strong. It is the common finding, and one study of 92,000 Shorts is built on it |
+| A question that stays open until late, and an ending that loops, raise time watched | Likely. Many creators report it; no controlled study found |
+| A change every 2 to 4 seconds suits this niche | Likely. It matches channels that do well with narrated 3D stories |
+| 30 seconds is the best length | Not proven. Use the length the story needs, then check your own retention graph |
 
-Prompt formula:
+After every upload, open the retention graph. Find the first steep drop, look at what was on screen and being said there, and write it in the plan of the next episode.
 
-`Realistic documentary photo of [building and its age and materials], [street or land around it], [weather and time of day], [one detail the story needs], shot at eye level on a 35mm lens from across the street, natural light, true-to-life colours, vertical 9:16, house in the middle third, plain pale overcast sky with clear space above the roof, not a render, not an illustration, no text, no logo, no watermark.`
+## 6. Monetization rules
 
-## 5. Monetization rules
+YouTube and Meta decide who earns, and people review the whole channel. No template can promise it. These rules avoid the reasons they have published for refusing.
 
-YouTube decides what gets monetized, and no template can guarantee it. It does not pay for repetitive or template-made videos, and it judges the whole channel.
+**YouTube** pays for original content. It does not pay for mass-produced or repetitive videos, and it names image slideshows, templated storylines and AI videos with little narrative, commentary or educational value. AI tools are allowed. ([channel monetization policies](https://support.google.com/youtube/answer/1311392), [AI disclosure](https://support.google.com/youtube/answer/14328491), [spam policy](https://support.google.com/youtube/answer/2801973))
 
-1. At least 2 sources for each main claim.
-2. Each episode shows one thing other videos do not: a locked pair, a number we worked out, or a myth we corrected.
-3. At least one line is an opinion or a joke.
-4. Never publish the same template twice in a row. Change the hook, the number of beats and the ending each time.
-5. Use only music with a commercial licence. Keep the proof.
-6. Clone only your own voice, or the voice of a person who agreed in writing.
-7. Name an owner only if reliable news did. Never show a private address. Say "reported" when a price is not official.
-8. Explain prices. Never tell viewers what to buy.
+**Meta** counts content as original when you made it or added real information, analysis or story. Narrating what is already on screen, borders, captions and speed changes do not count. Accounts that mostly post unoriginal content can lose reach and earnings. Content Monetization is by invitation. ([Meta, March 2026](https://about.fb.com/news/2026/03/rewarding-original-creators-on-facebook/), [monetization help](https://www.facebook.com/business/help/169845596919485))
 
-## 6. Nigerian episodes
+What that means here:
+
+1. At least 2 different sources for each main claim, one named on screen.
+2. One new thing per video (`angle`) and one line of your own view (`opinion`). `guard` blocks a plan without them.
+3. Never publish the same template twice in a row with the same look and story shape. `guard --record` remembers what you published and compares.
+4. Change the questions, the number of beats and the order. Never swap the city name into an old script.
+5. Mix the channel. Use at least three of the five templates in any ten uploads, and put your own voice or face in some of them if you can. Your own voice is the strongest proof of a real creator.
+6. New music each time. The built-in score is written fresh from the seed. A licensed track needs its licence noted.
+7. Label realistic AI images: "Altered or synthetic content" on YouTube, "AI info" on Facebook. YouTube says the label does not limit reach or earnings; we found no such statement from Meta.
+8. Clone only your own voice, or the voice of a person who agreed in writing.
+9. Upload the clean file to each app. No TikTok watermark, and no re-upload of the same video.
+10. No engagement bait. Ask a real question instead.
+
+## 7. Truth and privacy
+
+- Name an owner only if reliable news did. Never show a private address. Say "reported" when a price is not official.
+- AI pictures of a real house are illustrations. Say so in the description, and on screen when a viewer could take it for the real one.
+- Never show a real house as ruined, burnt or abandoned if it is not.
+- Explain prices. Never tell viewers what to buy.
+
+## 8. Nigerian episodes
 
 - Make the images look like the real place: the right roofs, fences, gates, generators, water tanks, roads and light. Reject anything that looks like an American suburb.
-- Prices move fast and sources disagree. Say the month and year, and say "asking price" when it is one.
+- Prices move fast and sources disagree. Say the month and year, and say "asking price" or "average" when it is one.
+- Kokoro has no Nigerian accent. For these two niches your own voice will do better.
 
-## 7. Hard bans
+## 9. Images
 
-- No animation or illustrated graphics.
+- Use Gemini images, your own photos, or photos with a commercial licence. Listing photos, Google images and other creators' videos are not free to use.
+- Vertical 9:16, at least 768 pixels wide, 1080 or more is better. Something near the camera, the subject in the middle, something far behind: that is what the 3D camera needs.
+- No text, logos or watermarks. Plain ground in the bottom quarter, open space near the top.
+
+## 10. Hard bans
+
 - No progress bar.
 - No invented prices, offers or quotes.
 - No uncleared music, footage or photos.

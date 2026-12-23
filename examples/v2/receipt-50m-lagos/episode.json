@@ -1,0 +1,44 @@
+{
+ "slug": "receipt-50m-lagos", "number": 1, "template": "receipt", "look": "day", "seed": 4,
+ "voice": {"engine": "kokoro", "name": "am_michael", "speed": 1.08, "respell": {"ikoyi": "/ˌikˈɔɪi/", "lekki": "/lˈɛki/", "ikate": "/ikˈɑteɪ/", "naira": "/nˈIɹə/"}},
+ "angle": "Price lists give a number per square metre. This one spends one budget, prints the bill, then compares it with 2022.",
+ "hook_type": "challenge", "format": "shopping trip",
+ "opens": "hook", "rehook": "before", "pays": "gone", "opinion": "take",
+ "cover": ["hook", "50"],
+ "images": {
+  "1": {"prompt": "A small walled sandy plot in Lagos seen from above, two cars parked side by side filling the middle, palms and low buildings behind", "frame": "raised view, looking down at about 40 degrees, plot fills the lower half"},
+  "2": {"prompt": "Ikoyi, Lagos: tall apartment towers behind palm trees across calm lagoon water, bright morning", "frame": "wide, eye level across the water", "water": [0.56, 1.0]},
+  "3": {"prompt": "A new estate of white duplex houses in Lekki, Lagos, wide interlocked road, palms, cars", "frame": "raised view down the street"}
+ },
+ "facts": [
+  {"claim": "2026 averages per sq m: Ikoyi N2.45m, Lekki Phase 1 N1.5m, Ikate N955,000; Lekki Phase 1 was N421,000 in 2022", "sources": ["https://nairametrics.com/2026/08/15/lagos-island-land-prices-soar-ikoyi-hits-n2-5-million-per-sqm/", "https://abokiforex.app/show-news/lagos-island-land-prices-soar-ikoyi-hits-n2-5-million-per-sqm"]}
+ ],
+ "worked_out": ["50,000,000 / 2,450,000 = 20.4 sq m in Ikoyi", "50,000,000 / 1,500,000 = 33.3 in Lekki Phase 1", "50,000,000 / 955,000 = 52.4 in Ikate", "50,000,000 / 421,000 = 118.8 in 2022", "118 - 33 = 85"],
+ "publish": {"title": "What N50 Million Buys In Lagos Now", "description": "Average land prices from Lagos Realty's 2026 residential report, reported by Nairametrics. Averages hide big differences between streets. The pictures are illustrations. Not investment advice.", "ai_disclosure": true},
+ "beats": [
+  {"id": "hook", "say": "How much Lagos land does 50 million naira buy?", "key": ["50", "million"],
+   "shots": [{"img": 1, "at": 0, "move": "push", "focus": [0.5, 0.55]}],
+   "show": [{"do": "solid", "text": "₦50M", "at": 0, "to": "end", "on": [0.5, 0.4], "size": 360}]},
+  {"id": "ikoyi", "say": "Start in Ikoyi. One square metre goes for about 2.45 million.", "key": ["Ikoyi", "2.45"],
+   "shots": [{"img": 2, "at": 0, "cut": "tear", "move": "orbit_r"}],
+   "show": [{"do": "place", "text": "Ikoyi, Lagos", "at": 0.2, "to": "One"}, {"do": "count", "value": 2.45, "decimals": 2, "prefix": "₦", "suffix": "M", "label": "for one square metre", "at": "2.45-0.2", "secs": 0.8, "y": 520}, {"do": "source", "text": "Lagos Realty 2026, via Nairametrics", "at": "One", "to": "end"}]},
+  {"id": "cars", "say": "So you get 20. Park two cars and your land is finished.", "key": ["20", "finished"],
+   "shots": [{"img": 1, "at": 0, "cut": "scan", "move": "hold", "z": [1.3, 1.36], "focus": [0.5, 0.62]}, {"img": 1, "at": "finished-0.2", "move": "push", "z": [1.55, 1.7], "focus": [0.5, 0.62]}],
+   "show": [{"do": "area", "m2": 20, "max": 52, "things": "cars", "text": "Ikoyi", "at": "20-0.1", "to": "end"}]},
+  {"id": "others", "say": "Lekki Phase 1 gives you 33. Ikate, 52.", "key": ["33", "52"],
+   "shots": [{"img": 3, "at": 0, "cut": "push", "move": "crane_down"}, {"img": 3, "at": "Ikate", "move": "drift", "z": [1.4, 1.45], "focus": [0.4, 0.55]}],
+   "show": [{"do": "bars", "items": [["Ikoyi", 20, "20 m²"], ["Lekki 1", 33, "33 m²"], ["Ikate", 52, "52 m²"]], "every": [0.1, "33-0.2", "52-0.2"], "at": 0, "to": "end", "hot": 9}]},
+  {"id": "before", "say": "Bad? Wait till you see the same receipt from 2022.", "key": ["2022"],
+   "shots": [{"img": 3, "at": 0, "move": "push", "z": [1.1, 1.2]}, {"img": 3, "at": "Wait", "move": "push", "z": [1.45, 1.7], "focus": [0.5, 0.5]}],
+   "show": [{"do": "big", "text": "2022", "at": "2022-0.05", "to": "end", "y": 620, "size": 380}]},
+  {"id": "gone", "say": "Lekki Phase 1 was 421 thousand a metre back then. Your 50 million bought 118.", "key": ["421", "118"], "reveal": true, "gap": 0.35, "hush": "start",
+   "shots": [{"img": 2, "at": 0, "cut": "tear", "move": "drift"}, {"img": 2, "at": "back", "move": "push", "z": [1.35, 1.5], "focus": [0.5, 0.6]}],
+   "show": [{"do": "receipt", "title": "LEKKI PHASE 1", "sub": "BUDGET ₦50,000,000", "rows": [["2022, per m²", "₦421,000"], ["you got", "118 m²"], ["2026, per m²", "₦1,500,000"], ["you get", "33 m²"]], "every": ["421-0.2", "118-0.2", "end+0.05", "end+0.5", "end+1.0"], "total": ["GONE", "-85 m²"], "at": 0.1, "to": "end+2.7", "y": 230}]},
+  {"id": "lost", "say": "Four years. 85 square metres, gone.", "key": ["85", "gone"],
+   "shots": [{"img": 2, "at": 0, "move": "push", "z": [1.2, 1.35]}]},
+  {"id": "take", "say": "Land went up and the naira went down. I'd say you're paying for both.", "key": ["naira", "both"],
+   "shots": [{"img": 3, "at": 0, "cut": "tear", "move": "orbit_l"}, {"img": 3, "at": "I'd", "move": "hold", "z": [1.4, 1.5], "focus": [0.6, 0.5]}]},
+  {"id": "loop", "say": "So before you call that agent, ask yourself.", "key": ["agent"],
+   "shots": [{"img": 1, "at": 0.1, "cut": "scan", "move": "pull"}]}
+ ]
+}
